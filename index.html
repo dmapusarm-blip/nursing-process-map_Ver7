@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>看護過程マップ2026 ver.7 ビジュアルガイド</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+:root{
+  --bg:#eef3f7;--paper:#fff;--ink:#1f2937;--muted:#64748b;--line:#e3e9f0;
+  --teal:#0d9488;--teal-d:#0f766e;--blue:#2563eb;--blue-d:#1e40af;
+  --orange:#ea580c;--orange-d:#c2410c;--purple:#7c3aed;--purple-d:#6d28d9;
+  --green:#16a34a;--green-d:#15803d;--rose:#be123c;--amber:#b45309;
+}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic Medium",YuGothic,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.95;font-feature-settings:"palt"}
+#pbar{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,#14b8a6,#2563eb,#7c3aed);width:0;z-index:99}
+header.hero{background:radial-gradient(900px 420px at 15% -10%,rgba(20,184,166,.45),transparent),linear-gradient(135deg,#0f766e 0%,#155e75 45%,#1d4ed8 100%);color:#fff;padding:58px 20px 50px;text-align:center}
+header.hero .badge{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 18px;font-size:13px;font-weight:700;letter-spacing:.14em;margin-bottom:18px}
+header.hero h1{margin:0 0 10px;font-size:clamp(26px,5vw,40px);letter-spacing:.04em;text-shadow:0 2px 14px rgba(0,0,0,.25)}
+header.hero p.sub{margin:0 auto;max-width:640px;font-size:15px;opacity:.92;line-height:1.9}
+nav#toc{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);z-index:50;border-bottom:1px solid var(--line);box-shadow:0 4px 14px rgba(15,23,42,.05)}
+nav#toc .row{max-width:1000px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 14px;-webkit-overflow-scrolling:touch}
+nav#toc a{flex:none;font-size:13.5px;font-weight:700;color:#475569;text-decoration:none;padding:7px 14px;border-radius:999px;border:1.5px solid transparent;transition:.15s}
+nav#toc a:hover{background:#f0fdfa;color:var(--teal-d)}
+nav#toc a.on{background:var(--teal-d);color:#fff;box-shadow:0 4px 10px rgba(13,148,136,.35)}
+.wrap{max-width:1000px;margin:0 auto;padding:10px 18px 50px}
+section{margin:54px 0;scroll-margin-top:70px}
+.ch-head{display:flex;align-items:center;gap:14px;padding:20px 24px;border-radius:20px;color:#fff;margin:0 0 24px;box-shadow:0 12px 28px rgba(2,6,23,.18)}
+.ch-head h2{margin:0;font-size:clamp(19px,3.4vw,25px);letter-spacing:.02em;line-height:1.4}
+.ch-head .ch-num{flex:none;font-size:12.5px;font-weight:800;background:rgba(255,255,255,.24);padding:4px 12px;border-radius:999px;letter-spacing:.14em}
+.ch-head .ch-en{margin-left:auto;font-weight:900;opacity:.32;font-size:clamp(16px,3vw,26px);letter-spacing:.16em}
+.c-gray{background:linear-gradient(135deg,#475569,#334155)}
+.c-keiyaku{background:linear-gradient(135deg,#0d9488,#0f766e)}
+.c-plan{background:linear-gradient(135deg,#3b82f6,#1e40af)}
+.c-do{background:linear-gradient(135deg,#f97316,#c2410c)}
+.c-check{background:linear-gradient(135deg,#8b5cf6,#6d28d9)}
+.c-act{background:linear-gradient(135deg,#22c55e,#15803d)}
+.c-rose{background:linear-gradient(135deg,#f43f5e,#9f1239)}
+h3{font-size:19.5px;margin:38px 0 12px;padding:2px 0 2px 14px;border-left:5px solid var(--teal);line-height:1.55}
+h4{font-size:17px;margin:28px 0 8px;color:#0f172a}
+p{margin:10px 0}
+ul,ol{padding-left:1.6em}
+li{margin:7px 0}
+.mapref{display:inline-block;font-size:11.5px;color:#64748b;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:8px;padding:1px 10px;margin:0 0 8px;letter-spacing:.05em}
+.qbox{background:linear-gradient(135deg,#fff1f2,#fff);border:1.5px solid #fecdd3;border-left:6px solid var(--rose);border-radius:14px;padding:14px 18px;margin:16px 0}
+.qbox .qtag{display:inline-block;background:var(--rose);color:#fff;font-weight:800;font-size:12px;border-radius:999px;padding:2px 14px;margin:0 0 6px}
+.qbox p{margin:6px 0}
+details.note{background:#fffaf0;border:1.5px solid #fde68a;border-radius:14px;padding:12px 18px;margin:16px 0}
+details.note summary{cursor:pointer;font-weight:800;color:#92400e;list-style:none;user-select:none}
+details.note summary::-webkit-details-marker{display:none}
+details.note summary::before{content:"▶ ";font-size:12px}
+details.note[open] summary::before{content:"▼ "}
+details.note .body{margin-top:8px;color:#44403c}
+.fig{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px 14px 6px;margin:22px 0;box-shadow:0 2px 6px rgba(15,23,42,.05),0 14px 34px rgba(15,23,42,.07)}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{text-align:center;color:var(--muted);font-size:13px;padding:10px 8px 10px;line-height:1.7}
+figure{margin:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.minicard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:0 2px 8px rgba(15,23,42,.05)}
+.minicard h4{margin:0 0 6px;font-size:15.5px}
+.minicard p{margin:4px 0;font-size:14px;color:#475569;line-height:1.8}
+.minicard .num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;font-size:15px;margin-bottom:8px}
+.bigquote{background:linear-gradient(135deg,#f0fdfa,#fff);border:2px solid #99f6e4;border-radius:18px;padding:18px 24px;margin:20px 0;font-size:17.5px;font-weight:800;color:#115e59;text-align:center;line-height:1.8;box-shadow:0 8px 22px rgba(13,148,136,.12)}
+.obs-group{border-radius:16px;padding:14px 18px;margin:12px 0;border:1.5px solid}
+.obs-group .g-title{font-weight:800;font-size:13.5px;letter-spacing:.06em;margin-bottom:6px}
+.obs-group ol{margin:4px 0}
+.og-base{background:#f0fdfa;border-color:#5eead4}.og-base .g-title{color:#0f766e}
+.og-compass{background:#eff6ff;border-color:#93c5fd}.og-compass .g-title{color:#1d4ed8}
+.og-plan{background:#f5f3ff;border-color:#c4b5fd}.og-plan .g-title{color:#6d28d9}
+.kcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 2px 8px rgba(15,23,42,.05);position:relative}
+.kcard .knum{position:absolute;top:-14px;left:16px;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#14b8a6,#0f766e);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:17px;box-shadow:0 4px 10px rgba(13,148,136,.4)}
+.kcard h4{margin:8px 0 6px;font-size:15px;line-height:1.7}
+.kcard p{font-size:13.5px;color:#475569;margin:0;line-height:1.8}
+.term-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.term-card h4{margin:0 0 4px;font-size:15.5px;color:var(--teal-d)}
+.term-card p{margin:0;font-size:13.5px;color:#475569;line-height:1.8}
+#term-q{width:100%;font-size:15px;padding:11px 16px;border-radius:12px;border:1.5px solid var(--line);margin:6px 0 14px;font-family:inherit}
+#term-q:focus{outline:2px solid #5eead4;border-color:var(--teal)}
+.pill-list{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pill{display:inline-block;border-radius:999px;padding:6px 16px;font-size:13.5px;font-weight:700;border:1.5px solid}
+.pill-blue{background:#eff6ff;border-color:#93c5fd;color:#1d4ed8}
+.pill-green{background:#f0fdf4;border-color:#86efac;color:#15803d}
+.pill-rose{background:#fff1f2;border-color:#fda4af;color:#be123c}
+.pill-gray{background:#f8fafc;border-color:#cbd5e1;color:#475569}
+table.match{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06)}
+table.match th{background:#0f766e;color:#fff;padding:10px 14px;text-align:left;font-size:13.5px}
+table.match td{padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}
+table.match td:first-child{font-weight:700;width:46%}
+footer{background:#1e293b;color:#94a3b8;text-align:center;padding:34px 20px;font-size:13px;line-height:2}
+.v7{background:linear-gradient(135deg,#ecfeff,#fff);border:1.5px solid #67e8f9;border-left:6px solid #0891b2;border-radius:14px;padding:12px 18px;margin:16px 0}
+.v7 .v7tag{display:inline-block;background:#0891b2;color:#fff;font-weight:800;font-size:11.5px;border-radius:999px;padding:2px 12px;margin:0 0 2px;letter-spacing:.08em;vertical-align:middle}
+.v7 h4{margin:2px 0 6px;font-size:15px}
+.v7 b{color:#0e7490}
+.svg-note{font-size:12.5px;color:var(--muted);text-align:center;margin:-4px 0 8px}
+@media print{
+  nav#toc,#pbar{display:none}
+  body{background:#fff}
+  .fig,.minicard,.kcard{break-inside:avoid;box-shadow:none}
+  .ch-head{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  header.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div id="pbar"></div>
+
+<header class="hero">
+  <div class="badge">NURSING PROCESS MAP 2026 ver.7 — 最強版</div>
+  <h1>看護過程マップ2026<br>ビジュアルガイド</h1>
+  <p class="sub">マインドマップ全147ノードを、図解と物語で。<br>はじめて学ぶ人が「感覚的に」全体をつかむための完全図解版です。<br>(詳しい文章版は『詳細ガイド』、持ち歩きには『現場用要約』をどうぞ)</p>
+</header>
+
+<nav id="toc"><div class="row">
+  <a href="#intro">はじめに</a>
+  <a href="#premise">序章 3つの前提</a>
+  <a href="#overview">全体像</a>
+  <a href="#ch1">第1章 契約</a>
+  <a href="#ch2">第2章 Plan</a>
+  <a href="#ch3">第3章 Do</a>
+  <a href="#ch4">第4章 Check</a>
+  <a href="#ch5">第5章 Act</a>
+  <a href="#final">終章</a>
+  <a href="#terms">用語集</a>
+</div></nav>
+
+<div class="wrap">
+<!-- ============ はじめに ============ -->
+<section id="intro">
+  <div class="ch-head c-gray"><span class="ch-num">GUIDE</span><h2>この文書について</h2><span class="ch-en">INTRO</span></div>
+  <p>本書は、マインドマップ「看護過程MAP2026 ver.7」(<code>看護過程マップ2026_ver7最強版.smmx</code>)の内容を、<strong>図解を見ながら順に読むだけで看護過程の全体がたどれる</strong>ように再構成したビジュアル版です。マップの全項目(147ノード)の内容を、文章と図に織り込んであります。</p>
+  <div class="v7"><span class="v7tag">ver.7 最強版</span><p style="margin:4px 0">ver.6の論理検証で見つかった綻びを全面的に補強した改訂版です。主な強化点は——<b>契約の3分岐の精密化</b>(本人の認識と客観評価の両面確認・意思表示できない患者の経路)、<b>Check第4関所の行き止まり解消</b>(Visionに近づいていなくても必ず次へ進む)、<b>Actの受け皿の追加</b>(計画の修正・当面の目的の再設定・期日の再設定)、<b>臨時Check</b>(急変・前提崩壊時は期日を待たず評価へ)、<b>優先順位の裁定ルール</b>と<b>アドヒアランス評価軸</b>の明文化など。本文中の <span class="v7tag" style="margin:0">ver.7</span> ボックスが追加・変更箇所です。</p></div>
+  <div class="grid3">
+    <div class="minicard"><span class="num">1</span><h4>マップ対応番号</h4><p>見出しの下のタグ <span class="mapref">マップ対応:[数字]</span> は、マインドマップ上の項目番号です。突き合わせ用なので、読むだけなら無視してOKです。</p></div>
+    <div class="minicard"><span class="num">2</span><h4>【補足】は折りたたみ</h4><p>黄色の「【補足】」ボックスは、マップには書かれていない初学者向けの追加説明です。クリックで開閉できます(マップ原文と区別するためです)。</p></div>
+    <div class="minicard"><span class="num">3</span><h4>「問い」は分岐点</h4><p>赤い「問い」ボックスはマップ上の分岐点です。看護過程は「問いに答えながら進む道」。見つけたら必ず自分の患者にあてはめて考えてください。</p></div>
+  </div>
+</section>
+
+<!-- ============ 序章 ============ -->
+<section id="premise">
+  <div class="ch-head c-rose"><span class="ch-num">序章</span><h2>はじめる前に — 3つの前提条件</h2><span class="ch-en">PREMISE</span></div>
+  <p class="mapref">マップ対応:[127][128]</p>
+  <p>このマップ(および本書)は、次の<strong>3つの条件を無条件に受け入れて</strong>使ってください。ここに疑問を抱いてはいけません。3つの前提は、看護のすべての判断を支える「神殿の柱」です。</p>
+
+  <figure class="fig">
+  <svg viewBox="0 0 880 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3つの前提条件が看護のすべての判断を支える神殿の図">
+    <defs>
+      <linearGradient id="pm-roof" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fb7185"/><stop offset="1" stop-color="#be123c"/>
+      </linearGradient>
+      <linearGradient id="pm-pillar" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#fff7f7"/><stop offset=".5" stop-color="#ffe4e6"/><stop offset="1" stop-color="#fda4af"/>
+      </linearGradient>
+      <linearGradient id="pm-base" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#e2e8f0"/><stop offset="1" stop-color="#94a3b8"/>
+      </linearGradient>
+      <filter id="pm-sh" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.18"/>
+      </filter>
+    </defs>
+    <!-- 屋根 -->
+    <polygon points="440,28 76,96 804,96" fill="url(#pm-roof)" filter="url(#pm-sh)"/>
+    <rect x="96" y="100" width="688" height="44" rx="8" fill="#fecdd3"/>
+    <text x="440" y="129" text-anchor="middle" font-size="19" font-weight="800" fill="#881337">看護のすべての判断</text>
+    <text x="440" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">疑わずに、無条件に受け入れる「公理」</text>
+    <!-- 柱1 -->
+    <g filter="url(#pm-sh)">
+      <rect x="120" y="156" width="180" height="184" rx="6" fill="url(#pm-pillar)" stroke="#fda4af" stroke-width="1.5"/>
+      <rect x="110" y="148" width="200" height="14" rx="5" fill="#fb7185"/>
+      <rect x="110" y="338" width="200" height="14" rx="5" fill="#fb7185"/>
+    </g>
+    <text x="210" y="186" text-anchor="middle" font-size="12.5" font-weight="800" fill="#be123c">前提条件 1</text>
+    <text x="210" y="218" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1f2937">人間は生きている</text>
+    <text x="210" y="244" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1f2937">ことが何よりも</text>
+    <text x="210" y="270" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1f2937">大切なことである</text>
+    <text x="210" y="312" text-anchor="middle" font-size="11.5" fill="#9f1239">→ 生命最優先(ABCDE)へ</text>
+    <!-- 柱2 -->
+    <g filter="url(#pm-sh)">
+      <rect x="350" y="156" width="180" height="184" rx="6" fill="url(#pm-pillar)" stroke="#fda4af" stroke-width="1.5"/>
+      <rect x="340" y="148" width="200" height="14" rx="5" fill="#fb7185"/>
+      <rect x="340" y="338" width="200" height="14" rx="5" fill="#fb7185"/>
+    </g>
+    <text x="440" y="186" text-anchor="middle" font-size="12.5" font-weight="800" fill="#be123c">前提条件 2</text>
+    <text x="440" y="218" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1f2937">人間は自分の欲求を</text>
+    <text x="440" y="244" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1f2937">自分で満たす行動が</text>
+    <text x="440" y="270" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1f2937">できる存在である</text>
+    <text x="440" y="312" text-anchor="middle" font-size="11.5" fill="#9f1239">→ セルフケア能力の再獲得へ</text>
+    <!-- 柱3 -->
+    <g filter="url(#pm-sh)">
+      <rect x="580" y="156" width="180" height="184" rx="6" fill="url(#pm-pillar)" stroke="#fda4af" stroke-width="1.5"/>
+      <rect x="570" y="148" width="200" height="14" rx="5" fill="#fb7185"/>
+      <rect x="570" y="338" width="200" height="14" rx="5" fill="#fb7185"/>
+    </g>
+    <text x="670" y="186" text-anchor="middle" font-size="12.5" font-weight="800" fill="#be123c">前提条件 3</text>
+    <text x="670" y="224" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1f2937">人間は皆、</text>
+    <text x="670" y="250" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1f2937">幸福を追求する</text>
+    <text x="670" y="276" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1f2937">存在である</text>
+    <text x="670" y="312" text-anchor="middle" font-size="11.5" fill="#9f1239">→ 人生のVisionへ</text>
+    <!-- 基壇 -->
+    <rect x="76" y="358" width="728" height="50" rx="10" fill="url(#pm-base)" filter="url(#pm-sh)"/>
+    <text x="440" y="390" text-anchor="middle" font-size="15" font-weight="800" fill="#1e293b">迷ったら、この3つに戻る</text>
+    <text x="440" y="444" text-anchor="middle" font-size="12.5" fill="#64748b">3本の柱のどれが欠けても「看護のすべての判断」は支えられない</text>
+  </svg>
+  <figcaption>図0-1 3つの前提条件 — 看護のすべての判断を支える神殿。柱の下のラベルは、本書の後半でその前提が顔を出す場所。</figcaption>
+  </figure>
+
+  <details class="note" open><summary>【補足】なぜ「無条件に」なのか</summary><div class="body">
+  この3つは、議論して決めることではなく、看護のすべての判断の<strong>土台(公理)</strong>として最初に固定しておくものだからです。実際、この3つは本書の後半で何度も顔を出します。
+  <ul>
+    <li>前提条件1があるから、看護はいつでも「生命は守られているか?」を最優先で問います(後述のABCDE)。</li>
+    <li>前提条件2があるから、看護の目標は「患者の代わりに全部やってあげること」ではなく、「患者が自分の力を取り戻すのを支えること」(セルフケア能力の再獲得)になります。</li>
+    <li>前提条件3があるから、看護は病気の治療だけを見ず、患者の「人生のVision」(その人の幸福の形)を目指して働きます。</li>
+  </ul>
+  迷ったらこの3つに戻る。それがこのマップの使い方です。
+  </div></details>
+</section>
+<!-- ============ 全体像 ============ -->
+<section id="overview">
+  <div class="ch-head c-gray"><span class="ch-num">全体像</span><h2>看護過程の地図 — まずこの1枚</h2><span class="ch-en">MAP</span></div>
+  <p>本論に入る前に、これから歩く道の全体を1枚の絵にしておきます。看護過程マップ2026の大きな流れは、<strong>契約にはじまり、Plan → Do → Check → Act をぐるぐる回る循環</strong>です。</p>
+
+  <figure class="fig">
+  <svg viewBox="0 0 880 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="契約からPlan・Do・Check・Actを循環する看護過程の全体図">
+    <defs>
+      <radialGradient id="ov-g-teal" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#0f766e"/></radialGradient>
+      <radialGradient id="ov-g-blue" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#93c5fd"/><stop offset="1" stop-color="#1e40af"/></radialGradient>
+      <radialGradient id="ov-g-orange" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fdba74"/><stop offset="1" stop-color="#c2410c"/></radialGradient>
+      <radialGradient id="ov-g-purple" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#6d28d9"/></radialGradient>
+      <radialGradient id="ov-g-green" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#86efac"/><stop offset="1" stop-color="#15803d"/></radialGradient>
+      <linearGradient id="ov-g-slate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#64748b"/><stop offset="1" stop-color="#334155"/></linearGradient>
+      <filter id="ov-sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.25"/></filter>
+      <marker id="ov-ar-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+      <marker id="ov-ar-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+      <marker id="ov-ar-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+      <marker id="ov-ar-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+      <marker id="ov-ar-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    </defs>
+
+    <!-- 循環の矢印(弧) -->
+    <path d="M511.1,135.0 A170,170 0 0 1 635.0,258.9" fill="none" stroke="#ea580c" stroke-width="5" marker-end="url(#ov-ar-orange)"/>
+    <path d="M635.0,341.1 A170,170 0 0 1 511.1,465.0" fill="none" stroke="#7c3aed" stroke-width="5" marker-end="url(#ov-ar-purple)"/>
+    <path d="M428.9,465.0 A170,170 0 0 1 305.0,341.1" fill="none" stroke="#16a34a" stroke-width="5" marker-end="url(#ov-ar-green)"/>
+    <path d="M305.0,258.9 A170,170 0 0 1 428.9,135.0" fill="none" stroke="#2563eb" stroke-width="5" marker-end="url(#ov-ar-blue)"/>
+    <text x="318" y="172" font-size="12.5" font-weight="800" fill="#1e40af">新しい周回へ</text>
+    <text x="745" y="95" font-size="12.5" font-weight="800" fill="#64748b">大きな周回 = PDCA</text>
+    <text x="745" y="115" font-size="11" fill="#94a3b8">(月単位の航路)</text>
+
+    <!-- 契約 → Plan -->
+    <path d="M176,130 L408,130" fill="none" stroke="#2563eb" stroke-width="5" marker-end="url(#ov-ar-blue)"/>
+    <text x="292" y="115" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">看護のはじまり</text>
+
+    <!-- Act → 終了 -->
+    <path d="M261,339 Q210,378 184,414" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#ov-ar-slate)"/>
+    <text x="148" y="392" font-size="11.5" font-weight="700" fill="#475569">もうひとつの出口</text>
+
+    <!-- 中央:患者 -->
+    <circle cx="470" cy="300" r="68" fill="#fff" stroke="#fda4af" stroke-width="2.5" filter="url(#ov-sh)"/>
+    <path d="M470,276 c-7,-17 -34,-15 -34,5 c0,15 19,25 34,37 c15,-12 34,-22 34,-37 c0,-20 -27,-22 -34,-5 z" fill="#f43f5e"/>
+    <text x="470" y="338" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1f2937">患者</text>
+    <text x="470" y="356" text-anchor="middle" font-size="10.5" fill="#64748b">人生のVision・当面の目的</text>
+
+    <!-- 契約ノード -->
+    <circle cx="120" cy="130" r="54" fill="url(#ov-g-teal)" filter="url(#ov-sh)"/>
+    <text x="120" y="128" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">契約</text>
+    <text x="120" y="150" text-anchor="middle" font-size="10.5" fill="#ccfbf1">サービスの合意</text>
+
+    <!-- Plan -->
+    <circle cx="470" cy="130" r="54" fill="url(#ov-g-blue)" filter="url(#ov-sh)"/>
+    <text x="470" y="126" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">Plan</text>
+    <text x="470" y="150" text-anchor="middle" font-size="11.5" fill="#dbeafe">方向性を決める</text>
+
+    <!-- Do -->
+    <circle cx="640" cy="300" r="54" fill="url(#ov-g-orange)" filter="url(#ov-sh)"/>
+    <text x="640" y="296" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">Do</text>
+    <text x="640" y="320" text-anchor="middle" font-size="11.5" fill="#ffedd5">計画の実施</text>
+    <rect x="592" y="358" width="96" height="24" rx="12" fill="#fff" stroke="#ea580c" stroke-width="1.5"/>
+    <text x="640" y="374" text-anchor="middle" font-size="10.5" font-weight="700" fill="#c2410c">中は高速OODA</text>
+
+    <!-- Check -->
+    <circle cx="470" cy="470" r="54" fill="url(#ov-g-purple)" filter="url(#ov-sh)"/>
+    <text x="470" y="466" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">Check</text>
+    <text x="470" y="490" text-anchor="middle" font-size="11.5" fill="#ede9fe">看護の評価</text>
+
+    <!-- Act -->
+    <circle cx="300" cy="300" r="54" fill="url(#ov-g-green)" filter="url(#ov-sh)"/>
+    <text x="300" y="296" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">Act</text>
+    <text x="300" y="320" text-anchor="middle" font-size="11.5" fill="#dcfce7">方針決定</text>
+
+    <!-- 終了 -->
+    <rect x="50" y="418" width="190" height="76" rx="16" fill="url(#ov-g-slate)" filter="url(#ov-sh)"/>
+    <text x="145" y="450" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">看護介入終了</text>
+    <text x="145" y="474" text-anchor="middle" font-size="10" fill="#cbd5e1">目的達成+問題の全解決/移管</text>
+  </svg>
+  <figcaption>図A 看護過程マップ2026の全体像 — 中心にいるのは常に患者。契約で始まり、Plan→Do→Check→Actを周回し、条件を満たせば終了する。</figcaption>
+  </figure>
+
+  <ol>
+    <li><strong>契約</strong> — 看護は、看護師が提供できるサービスを明確にし、患者の依頼を受けて「契約」が成立するところから始まります。</li>
+    <li><strong>Plan(看護の方向性を決める)</strong> — 患者の「人生のVision」を確認し、情報を集め、問題を確定し、計画を立てます。</li>
+    <li><strong>Do(計画の実施)</strong> — 計画を実行します。ただし機械的に実行するのではなく、「OODAループ」という小さな高速ループを回し続けながら動きます。</li>
+    <li><strong>Check(看護の評価)</strong> — 期日が来たら、目標・問題・目的・Visionの4つの軸で評価します。</li>
+    <li><strong>Act(今後の方針を決める)</strong> — 評価にもとづいて方針を決め、次の周回(Plan)へ戻るか、看護介入を終了します。</li>
+  </ol>
+
+  <h3>2つの羅針盤 — このマップで最も大切な考え方</h3>
+  <p>この道のりには、<strong>2つの羅針盤</strong>があります。</p>
+
+  <figure class="fig">
+  <svg viewBox="0 0 880 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="人生のVisionは方角、当面の目的は次の駅という2つの羅針盤の図">
+    <defs>
+      <filter id="cp-sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.16"/></filter>
+    </defs>
+    <!-- 左:Vision -->
+    <rect x="36" y="36" width="390" height="290" rx="18" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.5"/>
+    <text x="231" y="74" text-anchor="middle" font-size="17.5" font-weight="800" fill="#0f766e">人生のVision</text>
+    <text x="231" y="98" text-anchor="middle" font-size="12.5" fill="#475569">= 方角(その人の幸福の形)</text>
+    <circle cx="231" cy="196" r="72" fill="#fff" stroke="#0d9488" stroke-width="3" filter="url(#cp-sh)"/>
+    <circle cx="231" cy="196" r="60" fill="none" stroke="#ccfbf1" stroke-width="1.5"/>
+    <text x="231" y="148" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">N</text>
+    <text x="287" y="200" text-anchor="middle" font-size="11" font-weight="700" fill="#94a3b8">E</text>
+    <text x="231" y="252" text-anchor="middle" font-size="11" font-weight="700" fill="#94a3b8">S</text>
+    <text x="175" y="200" text-anchor="middle" font-size="11" font-weight="700" fill="#94a3b8">W</text>
+    <g transform="rotate(38 231 196)">
+      <polygon points="231,142 243,196 219,196" fill="#0f766e"/>
+      <polygon points="231,250 243,196 219,196" fill="#cbd5e1"/>
+    </g>
+    <circle cx="231" cy="196" r="7" fill="#134e4a"/>
+    <text x="231" y="302" text-anchor="middle" font-size="12" fill="#64748b">遠くにある「方角」。前提条件3に対応</text>
+    <!-- 右:当面の目的 -->
+    <rect x="454" y="36" width="390" height="290" rx="18" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
+    <text x="649" y="74" text-anchor="middle" font-size="17.5" font-weight="800" fill="#1e40af">当面の目的</text>
+    <text x="649" y="98" text-anchor="middle" font-size="12.5" fill="#475569">= 次の駅(いま目指す具体的な到達点)</text>
+    <line x1="524" y1="282" x2="774" y2="282" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/>
+    <line x1="543" y1="252" x2="755" y2="252" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>
+    <line x1="562" y1="222" x2="736" y2="222" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+    <line x1="581" y1="194" x2="717" y2="194" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+    <line x1="598" y1="170" x2="700" y2="170" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="519" y1="290" x2="619" y2="158" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+    <line x1="779" y1="290" x2="679" y2="158" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+    <line x1="584" y1="152" x2="584" y2="120" stroke="#2563eb" stroke-width="3"/>
+    <line x1="714" y1="152" x2="714" y2="120" stroke="#2563eb" stroke-width="3"/>
+    <rect x="564" y="112" width="170" height="42" rx="10" fill="#fff" stroke="#2563eb" stroke-width="2.5" filter="url(#cp-sh)"/>
+    <text x="649" y="139" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1e40af">当面の目的 駅</text>
+    <text x="649" y="312" text-anchor="middle" font-size="12" fill="#64748b">多くの場合は治療の完遂。いわば「次の駅」</text>
+    <!-- 中央バッジ -->
+    <circle cx="440" cy="180" r="40" fill="#fff" stroke="#f43f5e" stroke-width="3" filter="url(#cp-sh)"/>
+    <text x="440" y="175" text-anchor="middle" font-size="13" font-weight="900" fill="#be123c">別の</text>
+    <text x="440" y="194" text-anchor="middle" font-size="13" font-weight="900" fill="#be123c">軸!</text>
+    <text x="440" y="362" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">次の駅に着けなくても、方角は正しいことがある。駅に着いたのに、方角がずれていることもある。</text>
+    <text x="440" y="384" text-anchor="middle" font-size="13" font-weight="800" fill="#be123c">— だから、常に両方を見る。</text>
+  </svg>
+  <figcaption>図B 2つの羅針盤 — 「人生のVision(方角)」と「当面の目的(次の駅)」は別の軸。マップ全体を通じて常に両方を確認する。</figcaption>
+  </figure>
+
+  <h3>合言葉「ABCDE」 — 生命は守られているか</h3>
+  <details class="note" open><summary>【補足】ABCDEとは</summary><div class="body">
+  本書でこのあと繰り返し出てくる「ABCDE」は、生命を脅かす異常がないかを確認する評価の順序です。Aに近いほど生命への影響が速く大きいため、この順で確認します。マップでは「生命は守られているか」を確かめる合言葉として使われています。
+  </div></details>
+
+  <figure class="fig">
+  <svg viewBox="0 0 880 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ABCDEの確認順序を示す階段の図">
+    <defs><filter id="ab-sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.2"/></filter>
+    <marker id="ab-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+    <rect x="50" y="20" width="270" height="36" rx="18" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5"/>
+    <text x="185" y="44" text-anchor="middle" font-size="13" font-weight="800" fill="#b91c1c">合言葉:生命は守られているか?</text>
+    <!-- A -->
+    <g filter="url(#ab-sh)">
+      <polygon points="60,90 210,90 230,78 80,78" fill="#f87171"/>
+      <polygon points="210,90 230,78 230,130 210,142" fill="#b91c1c"/>
+      <rect x="60" y="90" width="150" height="52" fill="#ef4444"/>
+    </g>
+    <text x="92" y="125" font-size="26" font-weight="900" fill="#fff">A</text>
+    <text x="152" y="112" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">Airway</text>
+    <text x="152" y="133" text-anchor="middle" font-size="13" fill="#fee2e2">気道</text>
+    <!-- B -->
+    <g filter="url(#ab-sh)">
+      <polygon points="210,142 360,142 380,130 230,130" fill="#fb923c"/>
+      <polygon points="360,142 380,130 380,182 360,194" fill="#c2410c"/>
+      <rect x="210" y="142" width="150" height="52" fill="#f97316"/>
+    </g>
+    <text x="242" y="177" font-size="26" font-weight="900" fill="#fff">B</text>
+    <text x="302" y="164" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">Breathing</text>
+    <text x="302" y="185" text-anchor="middle" font-size="13" fill="#ffedd5">呼吸</text>
+    <!-- C -->
+    <g filter="url(#ab-sh)">
+      <polygon points="360,194 510,194 530,182 380,182" fill="#fbbf24"/>
+      <polygon points="510,194 530,182 530,234 510,246" fill="#b45309"/>
+      <rect x="360" y="194" width="150" height="52" fill="#f59e0b"/>
+    </g>
+    <text x="392" y="229" font-size="26" font-weight="900" fill="#fff">C</text>
+    <text x="452" y="216" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">Circulation</text>
+    <text x="452" y="237" text-anchor="middle" font-size="13" fill="#fef3c7">循環</text>
+    <!-- D -->
+    <g filter="url(#ab-sh)">
+      <polygon points="510,246 660,246 680,234 530,234" fill="#34d399"/>
+      <polygon points="660,246 680,234 680,286 660,298" fill="#047857"/>
+      <rect x="510" y="246" width="150" height="52" fill="#10b981"/>
+    </g>
+    <text x="542" y="281" font-size="26" font-weight="900" fill="#fff">D</text>
+    <text x="602" y="268" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">Disability</text>
+    <text x="602" y="289" text-anchor="middle" font-size="12" fill="#d1fae5">意識・中枢神経</text>
+    <!-- E -->
+    <g filter="url(#ab-sh)">
+      <polygon points="660,298 810,298 830,286 680,286" fill="#60a5fa"/>
+      <polygon points="810,298 830,286 830,338 810,350" fill="#1d4ed8"/>
+      <rect x="660" y="298" width="150" height="52" fill="#3b82f6"/>
+    </g>
+    <text x="692" y="333" font-size="26" font-weight="900" fill="#fff">E</text>
+    <text x="752" y="320" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">Exposure</text>
+    <text x="752" y="341" text-anchor="middle" font-size="12" fill="#dbeafe">体温・外表</text>
+    <!-- 順序矢印 -->
+    <path d="M268,100 L838,298" fill="none" stroke="#64748b" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#ab-ar)"/>
+    <text x="560" y="178" font-size="12.5" font-weight="700" fill="#64748b" transform="rotate(19.1 560 178)">確認はこの順番で</text>
+    <text x="440" y="385" text-anchor="middle" font-size="13.5" font-weight="800" fill="#b91c1c">Aに近い(=上の段)ほど、生命への影響が速く、大きい</text>
+  </svg>
+  <figcaption>図C ABCDE — 生命を脅かす異常の評価順序。上の段ほど緊急性が高い。</figcaption>
+  </figure>
+</section>
+<!-- ============ 第1章 契約 ============ -->
+<section id="ch1">
+  <div class="ch-head c-keiyaku"><span class="ch-num">第1章</span><h2>看護のはじまり — 契約</h2><span class="ch-en">CONTRACT</span></div>
+
+  <h3>1-1 看護師のサービスメニューを明確にする</h3>
+  <p class="mapref">マップ対応:[130][131][132][133]</p>
+  <p>看護は、患者と看護師の出会いから始まります。このマップは、その出会いを「<strong>契約</strong>」としてとらえます。契約というからには、まず<strong>看護師が自分の提供できるサービスメニューを明確にする</strong>必要があります。メニューのない店で注文はできないのと同じです。看護師のメニューは<strong>2階建て</strong>です。</p>
+
+  <figure class="fig">
+  <svg viewBox="0 0 880 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="看護師のサービスメニューの2階建ての家と、マズローの欲求段階の3Dピラミッドの対応図">
+    <defs><filter id="ms-sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.18"/></filter></defs>
+    <text x="230" y="42" text-anchor="middle" font-size="14.5" font-weight="800" fill="#334155">看護師のサービスメニュー(2階建て)</text>
+    <text x="640" y="64" text-anchor="middle" font-size="14.5" font-weight="800" fill="#334155">マズローの欲求段階(5段)</text>
+    <!-- 家 -->
+    <polygon points="55,158 230,66 405,158" fill="#0f766e" filter="url(#ms-sh)"/>
+    <rect x="90" y="158" width="280" height="92" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.5" filter="url(#ms-sh)"/>
+    <text x="104" y="180" font-size="11" font-weight="800" fill="#60a5fa">2F</text>
+    <text x="230" y="198" text-anchor="middle" font-size="15" font-weight="800" fill="#1e40af">専門的看護サービス</text>
+    <text x="230" y="226" text-anchor="middle" font-size="11" fill="#475569">専門的な知識と技術にもとづく看護</text>
+    <rect x="90" y="250" width="280" height="110" fill="#0d9488" stroke="#0f766e" stroke-width="1.5" filter="url(#ms-sh)"/>
+    <text x="104" y="272" font-size="11" font-weight="800" fill="#99f6e4">1F</text>
+    <text x="230" y="290" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">基本最低保証サービス</text>
+    <text x="230" y="316" text-anchor="middle" font-size="12" fill="#ccfbf1">生命・安全・安楽・人権の保証</text>
+    <text x="230" y="338" text-anchor="middle" font-size="11" fill="#99f6e4">どんな患者にも無条件に提供される土台</text>
+    <line x1="40" y1="360" x2="840" y2="360" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+    <!-- ピラミッド(3D 5段) -->
+    <g filter="url(#ms-sh)">
+      <polygon points="490,316 790,316 810,304 510,304" fill="#2dd4bf"/>
+      <polygon points="790,316 810,304 810,348 790,360" fill="#115e59"/>
+      <rect x="490" y="316" width="300" height="44" fill="#0d9488"/>
+      <polygon points="515,272 765,272 785,260 535,260" fill="#5eead4"/>
+      <polygon points="765,272 785,260 785,304 765,316" fill="#0f766e"/>
+      <rect x="515" y="272" width="250" height="44" fill="#14b8a6"/>
+      <polygon points="540,228 740,228 760,216 560,216" fill="#e2e8f0"/>
+      <polygon points="740,228 760,216 760,260 740,272" fill="#94a3b8"/>
+      <rect x="540" y="228" width="200" height="44" fill="#cbd5e1"/>
+      <polygon points="565,184 715,184 735,172 585,172" fill="#dde4ec"/>
+      <polygon points="715,184 735,172 735,216 715,228" fill="#8b9bb0"/>
+      <rect x="565" y="184" width="150" height="44" fill="#b0bdcd"/>
+      <polygon points="590,140 690,140 710,128 610,128" fill="#c3cdd9"/>
+      <polygon points="690,140 710,128 710,172 690,184" fill="#64748b"/>
+      <rect x="590" y="140" width="100" height="44" fill="#94a3b8"/>
+    </g>
+    <text x="640" y="344" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">① 生存の欲求</text>
+    <text x="640" y="300" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">② 安全の欲求</text>
+    <text x="640" y="256" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">③ 社会的欲求</text>
+    <text x="640" y="212" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">④ 自我の欲求</text>
+    <text x="640" y="168" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">⑤ 自己実現</text>
+    <path d="M822,262 H838 V358 H822" fill="none" stroke="#0f766e" stroke-width="2.5"/>
+    <text x="856" y="310" font-size="11.5" font-weight="800" fill="#0f766e" text-anchor="middle" transform="rotate(90 856 310)">物質的欲求</text>
+    <!-- 対応点線 -->
+    <path d="M372,305 C430,305 430,308 486,308" fill="none" stroke="#0d9488" stroke-width="2.5" stroke-dasharray="6 5"/>
+    <circle cx="372" cy="305" r="4" fill="#0d9488"/><circle cx="486" cy="308" r="4" fill="#0d9488"/>
+    <text x="440" y="398" text-anchor="middle" font-size="13" font-weight="800" fill="#0f766e">1階(基本最低保証)= マズローの下2段(物質的欲求)の保証</text>
+    <text x="440" y="424" text-anchor="middle" font-size="11.5" fill="#64748b">下の段が満たされて初めて、人は上の段(どう生きたいか)に向かえる</text>
+  </svg>
+  <figcaption>図1-1 看護師のサービスメニューは2階建て — 1階はすべての患者への無条件の土台。マズローの下2段に対応する。</figcaption>
+  </figure>
+
+  <ol>
+    <li><strong>基本最低保証サービス</strong> — <strong>生命・安全・安楽・人権の保証</strong>です。これはどんな患者にも無条件に提供される土台です。マズローの欲求段階でいえば、特に下の2段(生存の欲求・安全の欲求)、すなわち物質的欲求の保証にあたります。</li>
+    <li><strong>専門的看護サービス</strong> — その上に積み上がる、専門的な知識と技術にもとづく看護です。</li>
+  </ol>
+
+  <details class="note"><summary>【補足】マズローの欲求段階とは</summary><div class="body">
+  心理学者アブラハム・マズローが示した人間の欲求の階層です。下から「生存の欲求」「安全の欲求」「社会的欲求」「自我の欲求」「自己実現」の5段で、下の段が満たされて初めて上の段に向かえます。看護師がまず生命・安全(下2段)を保証するのは、それが満たされない限り、患者は「どう生きたいか」(上の段)に向かえないからです。前提条件1(生きていることが何よりも大切)とも直結しています。
+  </div></details>
+
+  <h3>1-2 患者が看護を依頼する</h3>
+  <p class="mapref">マップ対応:[134][135]</p>
+  <p>メニューに対して、<strong>患者が看護を依頼</strong>します。ただし現実には、患者が「看護をお願いします」と明示的に頼む場面は多くありません。<strong>保険診療の中では、看護の依頼は治療計画に梱包されている場合が多い</strong>のです。入院した時点で、治療とセットで看護の依頼があったとみなされる、ということです。形は見えにくくても、看護が「依頼にもとづくサービス」であることに変わりはありません。</p>
+
+  <h3>1-3 契約は成立するか — 2つの確認</h3>
+  <p class="mapref">マップ対応:[136][137][138][139][141][142][129]</p>
+  <p>依頼を受けたら、契約の前に<strong>2つのことを確認</strong>します。下の図の流れです。</p>
+
+  <figure class="fig">
+  <svg viewBox="0 0 880 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="契約成立までの2つの問いを確認するフローチャート">
+    <defs>
+      <linearGradient id="kf-green" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22c55e"/><stop offset="1" stop-color="#15803d"/></linearGradient>
+      <filter id="kf-sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.16"/></filter>
+      <marker id="kf-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    </defs>
+    <rect x="280" y="28" width="320" height="76" rx="14" fill="#fff" stroke="#0d9488" stroke-width="2" filter="url(#kf-sh)"/>
+    <text x="440" y="62" text-anchor="middle" font-size="16" font-weight="800" fill="#0f766e">患者が看護を依頼</text>
+    <text x="440" y="88" text-anchor="middle" font-size="11" fill="#64748b">保険診療では、治療計画に梱包されていることが多い</text>
+    <path d="M440,104 L440,132" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#kf-ar)"/>
+    <!-- 問い1 -->
+    <polygon points="250,205 440,137 630,205 440,273" fill="#fff" stroke="#be123c" stroke-width="2.5" filter="url(#kf-sh)"/>
+    <text x="440" y="185" text-anchor="middle" font-size="12" font-weight="800" fill="#be123c">問い 1</text>
+    <text x="440" y="208" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">自力では「当面の目的」や</text>
+    <text x="440" y="228" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">「人生のVision」の達成が困難?</text>
+    <path d="M440,273 L440,303" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#kf-ar)"/>
+    <text x="455" y="295" font-size="12.5" font-weight="800" fill="#15803d">Yes</text>
+    <!-- 問い2 -->
+    <polygon points="250,373 440,305 630,373 440,441" fill="#fff" stroke="#be123c" stroke-width="2.5" filter="url(#kf-sh)"/>
+    <text x="440" y="355" text-anchor="middle" font-size="12" font-weight="800" fill="#be123c">問い 2</text>
+    <text x="440" y="378" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">依頼内容は、看護師として</text>
+    <text x="440" y="398" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">対応できるもの?</text>
+    <!-- Noルート1:セルフケア確立・介入不要 -->
+    <path d="M630,205 H656" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#kf-ar)"/>
+    <text x="636" y="192" font-size="12.5" font-weight="800" fill="#be123c">No</text>
+    <rect x="660" y="157" width="190" height="96" rx="14" fill="#f0fdf4" stroke="#4ade80" stroke-width="1.5" filter="url(#kf-sh)"/>
+    <text x="755" y="190" text-anchor="middle" font-size="12.5" font-weight="800" fill="#15803d">セルフケアが確立しており、</text>
+    <text x="755" y="212" text-anchor="middle" font-size="12.5" font-weight="800" fill="#15803d">介入不要</text>
+    <text x="755" y="238" text-anchor="middle" font-size="10.5" fill="#64748b">契約不成立で終了</text>
+    <!-- Noルート2:専門職へ紹介 -->
+    <path d="M630,373 H656" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#kf-ar)"/>
+    <text x="636" y="360" font-size="12.5" font-weight="800" fill="#be123c">No</text>
+    <rect x="660" y="325" width="190" height="96" rx="14" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" filter="url(#kf-sh)"/>
+    <text x="755" y="358" text-anchor="middle" font-size="13.5" font-weight="800" fill="#334155">適切な専門職に紹介</text>
+    <text x="755" y="382" text-anchor="middle" font-size="12" fill="#475569">契約不成立で終了</text>
+    <text x="755" y="406" text-anchor="middle" font-size="10.5" fill="#94a3b8">対応できる人へつなぐのが誠実</text>
+    <!-- Yes2 -->
+    <path d="M440,441 L440,471" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#kf-ar)"/>
+    <text x="455" y="463" font-size="12.5" font-weight="800" fill="#15803d">Yes</text>
+    <rect x="280" y="475" width="320" height="70" rx="14" fill="url(#kf-green)" filter="url(#kf-sh)"/>
+    <text x="440" y="507" text-anchor="middle" font-size="16.5" font-weight="800" fill="#fff">契約成立 → 看護介入開始</text>
+    <text x="440" y="531" text-anchor="middle" font-size="11.5" fill="#dcfce7">第2章 Plan へ進む</text>
+  </svg>
+  <figcaption>図1-2 契約成立までの流れ — 2つの問いがどちらもYesなら契約成立。問い1がNoならセルフケアが確立しており介入不要、問い2がNoなら適切な専門職へ紹介。</figcaption>
+  </figure>
+
+  <p>問いに<strong>Noがつくなら、契約不成立で終了</strong>します。問い1がNoなら、自力で達成できる——つまり<strong>セルフケアが確立しており、看護介入は不要</strong>です。問い2がNoなら、看護師に対応できない依頼なので、<strong>対応できる適切な専門職へつなぐ</strong>のが誠実な対応です。2つの問いがYesなら、<strong>患者との契約関係が成立</strong>し、<strong>看護介入が開始</strong>されます。</p>
+  <div class="v7"><span class="v7tag">ver.7</span><p style="margin:4px 0"><b>問い1は「本人の認識」と「客観的なセルフケア能力の評価」の両面で確認します。</b>本人が「困っていない」と考えていても、客観的には援助が必要なこと(病識の乏しさ・セルフネグレクト等)があります。その場合は不成立で突き放さず、<b>病識への教育的支援・信頼関係づくりから始めます</b>。また、<b>意識障害・重度認知症などで依頼の意思を表明できない患者</b>には、生命・安全に関わるなら<b>基本最低保証サービスを直ちに先行開始</b>し、契約は治療計画への梱包・主たる代理人との合意で補完。本人が意思を示せるようになり次第、本人と確認し直します。</p></div>
+
+  <details class="note"><summary>【補足】「契約」という言葉は冷たい?</summary><div class="body">
+  逆です。契約としてとらえるからこそ、(1)看護が何を提供するのか患者に見える、(2)看護師の責任範囲が明確になる、(3)対応できないことを曖昧に抱え込まず適切な専門職へつなげる、という患者の利益が生まれます。
+  </div></details>
+</section>
+<!-- ============ 第2章 Plan ============ -->
+<section id="ch2">
+  <div class="ch-head c-plan"><span class="ch-num">第2章</span><h2>Plan — 看護の方向性を決める</h2><span class="ch-en">PLAN</span></div>
+  <p>契約が成立しました。最初の仕事は、看護がどこへ向かうのか、<strong>方向性を決める</strong>ことです。この章はマップの中で最も大きな部分です。まず章全体の道のりを1枚で見ておきましょう。</p>
+
+  <figure class="fig">
+  <svg viewBox="0 0 880 780" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plan章の全体ロードマップ。Vision確認から計画立案までの分岐を含む流れ">
+    <defs>
+      <filter id="pr-sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.14"/></filter>
+      <marker id="pr-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+      <marker id="pr-ar-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0d9488"/></marker>
+    </defs>
+    <rect x="290" y="24" width="300" height="58" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2" filter="url(#pr-sh)"/>
+    <text x="440" y="48" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e40af">2-1 患者と一緒に</text>
+    <text x="440" y="70" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e40af">「人生のVision」を確認する</text>
+    <path d="M440,82 L440,112" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#pr-ar)"/>
+    <rect x="290" y="116" width="300" height="72" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2" filter="url(#pr-sh)"/>
+    <text x="440" y="146" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e40af">2-2 情報収集</text>
+    <text x="440" y="170" text-anchor="middle" font-size="11.5" fill="#475569">収集 → 分類 → 分析 → 統合 ↻</text>
+    <path d="M594,150 C662,136 662,70 596,52" fill="none" stroke="#0d9488" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#pr-ar-t)"/>
+    <text x="676" y="106" font-size="10.5" font-weight="700" fill="#0f766e">統合のたびに戻る</text>
+    <path d="M440,188 L440,202" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#pr-ar)"/>
+    <polygon points="250,268 440,206 630,268 440,330" fill="#fff" stroke="#be123c" stroke-width="2.5" filter="url(#pr-sh)"/>
+    <text x="440" y="262" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">2-3 自分で「人生のVision」を</text>
+    <text x="440" y="284" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">決めて示すことができる?</text>
+    <path d="M630,268 H652" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#pr-ar)"/>
+    <text x="688" y="212" text-anchor="middle" font-size="11.5" font-weight="800" fill="#be123c">できない/しない</text>
+    <rect x="656" y="224" width="204" height="128" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="2" filter="url(#pr-sh)"/>
+    <text x="758" y="256" text-anchor="middle" font-size="13" font-weight="800" fill="#1e40af">2-4 もっともらしい</text>
+    <text x="758" y="278" text-anchor="middle" font-size="13" font-weight="800" fill="#1e40af">Visionを暫定する</text>
+    <text x="758" y="304" text-anchor="middle" font-size="11" fill="#475569">優先順位1〜5の手がかりで</text>
+    <text x="758" y="324" text-anchor="middle" font-size="10.5" fill="#64748b">常に妥当性を検討し続ける</text>
+    <path d="M758,352 V440 H640" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#pr-ar)"/>
+    <path d="M440,330 L440,372" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#pr-ar)"/>
+    <text x="456" y="356" font-size="12.5" font-weight="800" fill="#15803d">Yes</text>
+    <polygon points="250,440 440,378 630,440 440,502" fill="#fff" stroke="#be123c" stroke-width="2.5" filter="url(#pr-sh)"/>
+    <text x="440" y="434" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">そのVisionは現在の心身の状態に</text>
+    <text x="440" y="456" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">照らして、現実的に到達可能?</text>
+    <path d="M250,440 H236" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#pr-ar)"/>
+    <text x="222" y="427" font-size="11.5" font-weight="800" fill="#be123c" text-anchor="end">到達が困難</text>
+    <rect x="20" y="386" width="210" height="150" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="2" filter="url(#pr-sh)"/>
+    <text x="125" y="416" text-anchor="middle" font-size="13.5" font-weight="800" fill="#c2410c">Visionの再設定支援</text>
+    <text x="125" y="442" text-anchor="middle" font-size="11.5" fill="#475569">6つの限界を明確化し、</text>
+    <text x="125" y="462" text-anchor="middle" font-size="11.5" fill="#475569">情報提供・支持・他者の介入で</text>
+    <text x="125" y="482" text-anchor="middle" font-size="11.5" fill="#475569">到達可能な目標へ着地し直す</text>
+    <text x="125" y="510" text-anchor="middle" font-size="11" font-weight="800" fill="#be123c">(願いは否定しない)</text>
+    <path d="M125,382 V348 H310 V412" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#pr-ar)"/>
+    <text x="212" y="338" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">再設定したVisionで再判定</text>
+    <path d="M440,502 L440,540" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#pr-ar)"/>
+    <text x="456" y="526" font-size="12.5" font-weight="800" fill="#15803d">Yes</text>
+    <rect x="290" y="544" width="300" height="64" rx="12" fill="#fff1f2" stroke="#be123c" stroke-width="2" filter="url(#pr-sh)"/>
+    <text x="440" y="572" text-anchor="middle" font-size="14.5" font-weight="800" fill="#9f1239">2-5 問題の確定</text>
+    <text x="440" y="596" text-anchor="middle" font-size="11.5" fill="#475569">Visionと目的の達成を阻むもの=問題</text>
+    <path d="M440,608 L440,638" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#pr-ar)"/>
+    <rect x="290" y="642" width="300" height="64" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" filter="url(#pr-sh)"/>
+    <text x="440" y="670" text-anchor="middle" font-size="14.5" font-weight="800" fill="#15803d">2-6 計画立案(3点セット)</text>
+    <text x="440" y="694" text-anchor="middle" font-size="11.5" fill="#475569">計画・目標・期日</text>
+    <path d="M440,706 L440,742" fill="none" stroke="#ea580c" stroke-width="4" marker-end="url(#pr-ar)"/>
+    <text x="440" y="768" text-anchor="middle" font-size="13" font-weight="800" fill="#c2410c">第3章 Do(実施)へ</text>
+  </svg>
+  <figcaption>図2-1 Plan章のロードマップ — 2つの赤い菱形が大きな分岐。どの道を通っても、最後は問題の確定と計画立案に合流する。</figcaption>
+  </figure>
+
+  <h3>2-1 患者の生きる意味 — 人生のVisionを確認する</h3>
+  <p class="mapref">マップ対応:[54][55][56]</p>
+  <p>Planの出発点は、検査値でも診断名でもなく、<strong>患者の生きる意味=人生のVisionを患者と一緒に確認する</strong>ことです。大切なのは「一緒に」です。看護師が患者のVisionを推測して決めるのではなく、<strong>患者の思いを確認する</strong>ことから始めます。この人は何を大切にして生きてきたのか。これからどう生きたいのか。病気が治ることの先に、何を望んでいるのか。</p>
+  <details class="note"><summary>【補足】「人生のVision」はこのマップの中心概念</summary><div class="body">
+  単なる「退院したい」「歩けるようになりたい」という目先の希望(それは多くの場合「当面の目的」に属します)ではなく、その先にある「孫の成長を見守りたい」「自宅で畑を続けたい」といった、その人の幸福の形を指します。前提条件3(人間は皆、幸福を追求する存在である)を患者個人にあてはめたものといえます。
+  </div></details>
+
+  <h3>2-2 情報を収集し、分類し、分析し、統合する</h3>
+  <p class="mapref">マップ対応:[57][58][59][60][61][62][63][64][65]</p>
+  <p>患者の思いを確認しながら、並行して<strong>情報を収集</strong>します。集めた情報はそのままでは使えません。次の図の順で加工します。</p>
+
+  <figure class="fig">
+  <svg viewBox="0 0 880 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="情報を収集・分類・分析・統合し、統合のたびに患者の思いの確認へ戻る循環図">
+    <defs>
+      <filter id="ic-sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.14"/></filter>
+      <marker id="ic-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+      <marker id="ic-ar-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0d9488"/></marker>
+    </defs>
+    <path d="M741,84 C741,20 141,20 141,80" fill="none" stroke="#0d9488" stroke-width="3.5" stroke-dasharray="8 6" marker-end="url(#ic-ar-t)"/>
+    <text x="441" y="40" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">統合して患者の全体像が見えるたびに、「思いの確認」へ戻る(循環)</text>
+    <rect x="56" y="88" width="170" height="68" rx="14" fill="#0d9488" filter="url(#ic-sh)"/>
+    <text x="141" y="118" text-anchor="middle" font-size="13.5" font-weight="800" fill="#fff">患者の思いを</text>
+    <text x="141" y="140" text-anchor="middle" font-size="13.5" font-weight="800" fill="#fff">確認する</text>
+    <path d="M226,122 L262,122" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#ic-ar)"/>
+    <rect x="266" y="90" width="110" height="64" rx="12" fill="#fff" stroke="#64748b" stroke-width="1.5" filter="url(#ic-sh)"/>
+    <text x="321" y="116" text-anchor="middle" font-size="14" font-weight="800" fill="#334155">① 収集</text>
+    <text x="321" y="140" text-anchor="middle" font-size="10.5" fill="#64748b">情報を集める</text>
+    <path d="M376,122 L402,122" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#ic-ar)"/>
+    <rect x="406" y="90" width="110" height="64" rx="12" fill="#fff" stroke="#64748b" stroke-width="1.5" filter="url(#ic-sh)"/>
+    <text x="461" y="116" text-anchor="middle" font-size="14" font-weight="800" fill="#334155">② 分類</text>
+    <text x="461" y="140" text-anchor="middle" font-size="10.5" fill="#64748b">整理して分ける</text>
+    <path d="M516,122 L542,122" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#ic-ar)"/>
+    <rect x="546" y="90" width="110" height="64" rx="12" fill="#fff" stroke="#64748b" stroke-width="1.5" filter="url(#ic-sh)"/>
+    <text x="601" y="116" text-anchor="middle" font-size="14" font-weight="800" fill="#334155">③ 分析</text>
+    <text x="601" y="140" text-anchor="middle" font-size="10.5" fill="#64748b">それぞれ分析する</text>
+    <path d="M656,122 L682,122" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#ic-ar)"/>
+    <rect x="686" y="90" width="110" height="64" rx="12" fill="#fff" stroke="#2563eb" stroke-width="2.5" filter="url(#ic-sh)"/>
+    <text x="741" y="116" text-anchor="middle" font-size="14" font-weight="800" fill="#1e40af">④ 統合</text>
+    <text x="741" y="140" text-anchor="middle" font-size="10.5" fill="#64748b">つなぎ合わせる</text>
+    <path d="M741,154 V176 M196,176 H766 M196,176 V204 M376,176 V204 M566,176 V204 M766,176 V204" fill="none" stroke="#475569" stroke-width="2.5"/>
+    <text x="80" y="198" font-size="11.5" font-weight="700" fill="#64748b">統合から見えてくる4つ ↓</text>
+    <rect x="116" y="208" width="160" height="68" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+    <text x="196" y="236" text-anchor="middle" font-size="13" font-weight="800" fill="#15803d">患者の強み</text>
+    <text x="196" y="260" text-anchor="middle" font-size="10.5" fill="#475569">回復を支える力</text>
+    <rect x="296" y="208" width="160" height="68" rx="12" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5"/>
+    <text x="376" y="236" text-anchor="middle" font-size="13" font-weight="800" fill="#be123c">患者の弱み</text>
+    <text x="376" y="260" text-anchor="middle" font-size="10.5" fill="#475569">回復を妨げるもの</text>
+    <rect x="476" y="208" width="180" height="68" rx="12" fill="#fefce8" stroke="#fde047" stroke-width="1.5"/>
+    <text x="566" y="236" text-anchor="middle" font-size="12.5" font-weight="800" fill="#a16207">問題になりそうなこと</text>
+    <text x="566" y="260" text-anchor="middle" font-size="10.5" fill="#475569">確定は2-5で行う</text>
+    <rect x="676" y="208" width="180" height="68" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+    <text x="766" y="236" text-anchor="middle" font-size="13" font-weight="800" fill="#1e40af">治療の目標</text>
+    <text x="766" y="260" text-anchor="middle" font-size="10.5" fill="#475569">4パターン(下図)</text>
+  </svg>
+  <figcaption>図2-2 情報収集は一方通行ではなく、患者理解を深める循環 — マップでは統合の結果が「思いの確認」へ矢印で戻っている。</figcaption>
+  </figure>
+  <div class="v7"><span class="v7tag">ver.7</span><p style="margin:4px 0"><b>情報の分類は、ゴードンの機能的健康パターンやヘンダーソンの14項目など、任意のアセスメント枠組みを用いてかまいません。</b>枠組みは「漏れなく見る」ための道具であり、目的はVision・当面の目的の阻害要因を発見することです。</p></div>
+
+  <h4>治療の目標の4パターン</h4>
+  <p>いま行われている治療がどのパターンを目指しているのかによって、「当面の目的」の意味も、看護のかかわり方もまったく変わります。</p>
+    <p style="font-size:13.5px;color:#64748b;line-height:1.9">図の見方:縦軸は<strong>生活の質(健康の側面から)</strong>で、縦の黒い軸の位置が<strong>「今」</strong>(左が過去、右が未来)。<span style="color:#2563eb;font-weight:700">青の点線</span>=発病前の生活の質の水準(左上に立つ人)/<span style="color:#2563eb;font-weight:700">青の実線</span>=生活の質の実際の経過/<span style="color:#dc2626;font-weight:700">赤の注射器と薬</span>=治療/<span style="color:#334155;font-weight:700">黒の点線</span>=治療しなかった場合の経過。</p>
+  <div class="grid2">
+    <div class="minicard"><h4 style="color:#15803d">パターン1:治癒</h4>
+      <svg viewBox="0 0 440 320" style="display:block;width:100%;height:auto" role="img" aria-label="生活の質が発病で下がり、治療によって発病前の水準まで回復して水平に続くグラフ">
+        <text x="150" y="20" text-anchor="middle" font-size="13" fill="#334155">生活の質(健康の側面から)</text>
+        <line x1="140" y1="40" x2="140" y2="292" stroke="#1f2937" stroke-width="4.5"/>
+        <polygon points="140,26 132,44 148,44" fill="#1f2937"/>
+        <polygon points="140,306 132,288 148,288" fill="#1f2937"/>
+        <text x="124" y="52" text-anchor="end" font-size="15" font-weight="800" fill="#111827">良</text>
+        <text x="124" y="292" text-anchor="end" font-size="15" font-weight="800" fill="#111827">悪</text>
+        <text x="126" y="194" text-anchor="end" font-size="27" font-weight="900" fill="#111827">今</text>
+        <text x="58" y="216" text-anchor="middle" font-size="13.5" fill="#334155">過去</text>
+        <text x="388" y="216" text-anchor="middle" font-size="13.5" fill="#334155">未来</text>
+        <line x1="30" y1="95" x2="420" y2="95" stroke="#3b82f6" stroke-width="4" stroke-linecap="round" stroke-dasharray="0.1 9"/>
+        <g stroke="#608ab1" stroke-linecap="round">
+          <circle cx="72" cy="46" r="7" fill="#608ab1" stroke="none"/>
+          <line x1="72" y1="54" x2="72" y2="74" stroke-width="7"/>
+          <line x1="72" y1="59" x2="63" y2="68" stroke-width="4"/>
+          <line x1="72" y1="59" x2="81" y2="68" stroke-width="4"/>
+          <line x1="72" y1="74" x2="66" y2="92" stroke-width="5"/>
+          <line x1="72" y1="74" x2="78" y2="92" stroke-width="5"/>
+        </g>
+        <path d="M30,100 L215,205" fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+        <path d="M215,205 L263,283" fill="none" stroke="#334155" stroke-width="1.8" stroke-dasharray="3 4"/>
+        <polygon points="270,293 259.5,286.6 268.9,280.8" fill="#334155"/>
+        <g transform="translate(215,205) rotate(-52)" fill="#dc2626" stroke="#dc2626">
+          <line x1="5" y1="0" x2="20" y2="0" stroke-width="2.5"/>
+          <rect x="20" y="-8" width="34" height="16" rx="3" stroke="none"/>
+          <line x1="54" y1="0" x2="63" y2="0" stroke-width="3"/>
+          <rect x="63" y="-7" width="5" height="14" rx="1.5" stroke="none"/>
+        </g>
+        <rect x="256" y="164" width="38" height="16" rx="8" fill="#fff" stroke="#dc2626" stroke-width="2.5"/>
+        <path d="M275,164 H264 a8,8 0 0 0 0,16 H275 z" fill="#dc2626"/>
+        <path d="M215,205 C245,222 270,195 300,150 C320,118 345,97 396,95 L407,95" fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+        <polygon points="420,95 406,88 406,102" fill="#2563eb"/>
+      </svg>
+      <p><strong>完全に治って、元の生活の質(青の点線)まで戻る。</strong></p></div>
+    <div class="minicard"><h4 style="color:#1e40af">パターン2:寛解</h4>
+      <svg viewBox="0 0 440 320" style="display:block;width:100%;height:auto" role="img" aria-label="治療によって生活の質が回復し、発病前の水準を超えて上がっていくグラフ">
+        <text x="150" y="20" text-anchor="middle" font-size="13" fill="#334155">生活の質(健康の側面から)</text>
+        <line x1="140" y1="40" x2="140" y2="292" stroke="#1f2937" stroke-width="4.5"/>
+        <polygon points="140,26 132,44 148,44" fill="#1f2937"/>
+        <polygon points="140,306 132,288 148,288" fill="#1f2937"/>
+        <text x="124" y="52" text-anchor="end" font-size="15" font-weight="800" fill="#111827">良</text>
+        <text x="124" y="292" text-anchor="end" font-size="15" font-weight="800" fill="#111827">悪</text>
+        <text x="126" y="194" text-anchor="end" font-size="27" font-weight="900" fill="#111827">今</text>
+        <text x="58" y="216" text-anchor="middle" font-size="13.5" fill="#334155">過去</text>
+        <text x="388" y="216" text-anchor="middle" font-size="13.5" fill="#334155">未来</text>
+        <line x1="30" y1="95" x2="420" y2="95" stroke="#3b82f6" stroke-width="4" stroke-linecap="round" stroke-dasharray="0.1 9"/>
+        <g stroke="#608ab1" stroke-linecap="round">
+          <circle cx="72" cy="46" r="7" fill="#608ab1" stroke="none"/>
+          <line x1="72" y1="54" x2="72" y2="74" stroke-width="7"/>
+          <line x1="72" y1="59" x2="63" y2="68" stroke-width="4"/>
+          <line x1="72" y1="59" x2="81" y2="68" stroke-width="4"/>
+          <line x1="72" y1="74" x2="66" y2="92" stroke-width="5"/>
+          <line x1="72" y1="74" x2="78" y2="92" stroke-width="5"/>
+        </g>
+        <path d="M30,100 L215,205" fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+        <path d="M215,205 L263,283" fill="none" stroke="#334155" stroke-width="1.8" stroke-dasharray="3 4"/>
+        <polygon points="270,293 259.5,286.6 268.9,280.8" fill="#334155"/>
+        <g transform="translate(215,205) rotate(-52)" fill="#dc2626" stroke="#dc2626">
+          <line x1="5" y1="0" x2="20" y2="0" stroke-width="2.5"/>
+          <rect x="20" y="-8" width="34" height="16" rx="3" stroke="none"/>
+          <line x1="54" y1="0" x2="63" y2="0" stroke-width="3"/>
+          <rect x="63" y="-7" width="5" height="14" rx="1.5" stroke="none"/>
+        </g>
+        <rect x="256" y="164" width="38" height="16" rx="8" fill="#fff" stroke="#dc2626" stroke-width="2.5"/>
+        <path d="M275,164 H264 a8,8 0 0 0 0,16 H275 z" fill="#dc2626"/>
+        <path d="M215,205 C238,221 256,217 280,196 C330,152 372,108 406,63" fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+        <polygon points="411,57 408.8,69.1 400,62.5" fill="#2563eb"/>
+        <line x1="424" y1="70" x2="424" y2="87" stroke="#dc2626" stroke-width="3"/>
+        <polygon points="424,62 418,72 430,72" fill="#dc2626"/>
+        <polygon points="424,95 418,85 430,85" fill="#dc2626"/>
+      </svg>
+      <p><strong>病気をコントロールしながら共存する。</strong>治療を続けながら、生活の質が元の水準を超えて上がっていくこともある(赤の矢印=元の水準との差)。</p></div>
+    <div class="minicard"><h4 style="color:#b45309">パターン3:維持</h4>
+      <svg viewBox="0 0 440 320" style="display:block;width:100%;height:auto" role="img" aria-label="治療によって低下が止まり、発病前より低い水準で横ばいに続くグラフ">
+        <text x="150" y="20" text-anchor="middle" font-size="13" fill="#334155">生活の質(健康の側面から)</text>
+        <line x1="140" y1="40" x2="140" y2="292" stroke="#1f2937" stroke-width="4.5"/>
+        <polygon points="140,26 132,44 148,44" fill="#1f2937"/>
+        <polygon points="140,306 132,288 148,288" fill="#1f2937"/>
+        <text x="124" y="52" text-anchor="end" font-size="15" font-weight="800" fill="#111827">良</text>
+        <text x="124" y="292" text-anchor="end" font-size="15" font-weight="800" fill="#111827">悪</text>
+        <text x="126" y="194" text-anchor="end" font-size="27" font-weight="900" fill="#111827">今</text>
+        <text x="58" y="216" text-anchor="middle" font-size="13.5" fill="#334155">過去</text>
+        <text x="388" y="216" text-anchor="middle" font-size="13.5" fill="#334155">未来</text>
+        <line x1="30" y1="95" x2="420" y2="95" stroke="#3b82f6" stroke-width="4" stroke-linecap="round" stroke-dasharray="0.1 9"/>
+        <g stroke="#608ab1" stroke-linecap="round">
+          <circle cx="72" cy="46" r="7" fill="#608ab1" stroke="none"/>
+          <line x1="72" y1="54" x2="72" y2="74" stroke-width="7"/>
+          <line x1="72" y1="59" x2="63" y2="68" stroke-width="4"/>
+          <line x1="72" y1="59" x2="81" y2="68" stroke-width="4"/>
+          <line x1="72" y1="74" x2="66" y2="92" stroke-width="5"/>
+          <line x1="72" y1="74" x2="78" y2="92" stroke-width="5"/>
+        </g>
+        <path d="M30,100 L215,205" fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+        <path d="M215,205 L263,283" fill="none" stroke="#334155" stroke-width="1.8" stroke-dasharray="3 4"/>
+        <polygon points="270,293 259.5,286.6 268.9,280.8" fill="#334155"/>
+        <g transform="translate(215,205) rotate(-52)" fill="#dc2626" stroke="#dc2626">
+          <line x1="5" y1="0" x2="20" y2="0" stroke-width="2.5"/>
+          <rect x="20" y="-8" width="34" height="16" rx="3" stroke="none"/>
+          <line x1="54" y1="0" x2="63" y2="0" stroke-width="3"/>
+          <rect x="63" y="-7" width="5" height="14" rx="1.5" stroke="none"/>
+        </g>
+        <rect x="256" y="164" width="38" height="16" rx="8" fill="#fff" stroke="#dc2626" stroke-width="2.5"/>
+        <path d="M275,164 H264 a8,8 0 0 0 0,16 H275 z" fill="#dc2626"/>
+        <path d="M215,205 C240,226 262,222 288,200 C310,181 325,171 350,170 L405,170" fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+        <polygon points="419,170 405,163 405,177" fill="#2563eb"/>
+        <line x1="424" y1="105" x2="424" y2="160" stroke="#dc2626" stroke-width="3"/>
+        <polygon points="424,97 418,107 430,107" fill="#dc2626"/>
+        <polygon points="424,168 418,158 430,158" fill="#dc2626"/>
+      </svg>
+      <p><strong>現状をできるだけ保つ。</strong>元の水準までは戻らないが(赤の矢印=元の水準との差)、低下を食い止めて安定させる。</p></div>
+    <div class="minicard"><h4 style="color:#6d28d9">パターン4:緩和</h4>
+      <svg viewBox="0 0 440 320" style="display:block;width:100%;height:auto" role="img" aria-label="治療しない場合より下降がゆるやかになるが、生活の質は下がり続けるグラフ">
+        <text x="150" y="20" text-anchor="middle" font-size="13" fill="#334155">生活の質(健康の側面から)</text>
+        <line x1="140" y1="40" x2="140" y2="292" stroke="#1f2937" stroke-width="4.5"/>
+        <polygon points="140,26 132,44 148,44" fill="#1f2937"/>
+        <polygon points="140,306 132,288 148,288" fill="#1f2937"/>
+        <text x="124" y="52" text-anchor="end" font-size="15" font-weight="800" fill="#111827">良</text>
+        <text x="124" y="292" text-anchor="end" font-size="15" font-weight="800" fill="#111827">悪</text>
+        <text x="126" y="194" text-anchor="end" font-size="27" font-weight="900" fill="#111827">今</text>
+        <text x="58" y="216" text-anchor="middle" font-size="13.5" fill="#334155">過去</text>
+        <text x="388" y="216" text-anchor="middle" font-size="13.5" fill="#334155">未来</text>
+        <line x1="30" y1="95" x2="420" y2="95" stroke="#3b82f6" stroke-width="4" stroke-linecap="round" stroke-dasharray="0.1 9"/>
+        <g stroke="#608ab1" stroke-linecap="round">
+          <circle cx="72" cy="46" r="7" fill="#608ab1" stroke="none"/>
+          <line x1="72" y1="54" x2="72" y2="74" stroke-width="7"/>
+          <line x1="72" y1="59" x2="63" y2="68" stroke-width="4"/>
+          <line x1="72" y1="59" x2="81" y2="68" stroke-width="4"/>
+          <line x1="72" y1="74" x2="66" y2="92" stroke-width="5"/>
+          <line x1="72" y1="74" x2="78" y2="92" stroke-width="5"/>
+        </g>
+        <path d="M30,100 L215,205" fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+        <path d="M215,205 L263,283" fill="none" stroke="#334155" stroke-width="1.8" stroke-dasharray="3 4"/>
+        <polygon points="270,293 259.5,286.6 268.9,280.8" fill="#334155"/>
+        <g transform="translate(215,205) rotate(-52)" fill="#dc2626" stroke="#dc2626">
+          <line x1="5" y1="0" x2="20" y2="0" stroke-width="2.5"/>
+          <rect x="20" y="-8" width="34" height="16" rx="3" stroke="none"/>
+          <line x1="54" y1="0" x2="63" y2="0" stroke-width="3"/>
+          <rect x="63" y="-7" width="5" height="14" rx="1.5" stroke="none"/>
+        </g>
+        <rect x="256" y="164" width="38" height="16" rx="8" fill="#fff" stroke="#dc2626" stroke-width="2.5"/>
+        <path d="M275,164 H264 a8,8 0 0 0 0,16 H275 z" fill="#dc2626"/>
+        <path d="M215,205 L398,250" fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+        <polygon points="408,252 396,254.8 398.6,244.2" fill="#2563eb"/>
+      </svg>
+      <p><strong>苦痛を和らげ穏やかに過ごす(看取りを含む)。</strong>治すことは目指さないが、何もしない場合(黒の点線)より下降をずっとゆるやかにする。</p></div>
+  </div>
+
+  <h3>2-3 患者は自分でVisionを示せるか/そのVisionは到達可能か</h3>
+  <p class="mapref">マップ対応:[66][67][68][69]</p>
+  <div class="qbox"><span class="qtag">問い</span>
+    <p><strong>患者は自分で「人生のVision」を決めて示すことができるか?</strong></p>
+    <p style="font-size:14px">自分で決めて示すことができる → このまま下へ/できない・しない → 2-4へ。</p>
+  </div>
+  <div class="qbox"><span class="qtag">問い</span>
+    <p><strong>その「人生のVision」は、現在の心身の状態に照らして、現実的に到達可能か?</strong></p>
+    <p style="font-size:14px">ここで判定するのは<strong>価値の当否ではなく、到達点の現実性</strong>です。患者のVisionの中身が「良いか悪いか」を看護師が裁くのではありません。</p>
+  </div>
+
+  <h4>Visionの到達がきわめて困難なとき — 願いは否定せず、到達点だけ着地させる</h4>
+  <p class="mapref">マップ対応:[105]〜[118]</p>
+  <p>Visionへの到達がきわめて困難または不可能な場合、やることは「Visionの否定」ではありません。<strong>Visionの核にある価値・願いは尊重したまま、現実的に到達可能な目標へ、患者と共に再設定する</strong>のです。</p>
+
+  <figure class="fig">
+  <svg viewBox="0 0 880 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="届かない山頂から、願いを持ったまま、3つの支援の橋を渡って到達可能な丘へ着地し直す図">
+    <defs>
+      <filter id="vb-sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.16"/></filter>
+      <marker id="vb-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    </defs>
+    <text x="440" y="36" text-anchor="middle" font-size="16" font-weight="800" fill="#be123c">「願いは否定せず、取り違えた到達点だけ着地させる」</text>
+    <!-- 山と丘 -->
+    <polygon points="30,400 185,120 340,400" fill="#cbd5e1" filter="url(#vb-sh)"/>
+    <polygon points="560,400 700,210 830,400" fill="#86efac" filter="url(#vb-sh)"/>
+    <line x1="30" y1="400" x2="850" y2="400" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+    <!-- 山頂(届かない) -->
+    <line x1="185" y1="120" x2="185" y2="72" stroke="#64748b" stroke-width="3"/>
+    <polygon points="185,72 247,84 185,96" fill="#f43f5e"/>
+    <text x="262" y="82" font-size="11.5" font-weight="800" fill="#be123c">もとの到達点(届かない)</text>
+    <line x1="168" y1="138" x2="202" y2="168" stroke="#be123c" stroke-width="5" stroke-linecap="round"/>
+    <line x1="202" y1="138" x2="168" y2="168" stroke="#be123c" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="118" cy="112" rx="46" ry="17" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <ellipse cx="92" cy="124" rx="28" ry="12" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <!-- 丘頂(到達可能) -->
+    <line x1="700" y1="210" x2="700" y2="162" stroke="#15803d" stroke-width="3"/>
+    <polygon points="700,162 762,174 700,186" fill="#16a34a"/>
+    <text x="700" y="148" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803d">新しい到達点(到達可能)</text>
+    <!-- 橋 -->
+    <rect x="372" y="314" width="56" height="86" rx="5" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>
+    <rect x="422" y="300" width="56" height="100" rx="5" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>
+    <rect x="472" y="314" width="56" height="86" rx="5" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>
+    <path d="M340,330 Q450,260 560,330" fill="none" stroke="#b45309" stroke-width="9" stroke-linecap="round"/>
+    <path d="M340,316 Q450,246 560,316" fill="none" stroke="#d97706" stroke-width="6" stroke-linecap="round"/>
+    <text x="400" y="362" text-anchor="middle" font-size="11" font-weight="800" fill="#7c2d12">情報提供</text>
+    <text x="450" y="352" text-anchor="middle" font-size="11" font-weight="800" fill="#7c2d12">支持</text>
+    <text x="500" y="362" text-anchor="middle" font-size="11" font-weight="800" fill="#7c2d12">他者の介入</text>
+    <text x="450" y="392" text-anchor="middle" font-size="10.5" fill="#92400e">Vision変更を支える3つの支援(橋脚)</text>
+    <!-- 人とハート -->
+    <circle cx="444" cy="232" r="9" fill="#334155"/>
+    <line x1="444" y1="241" x2="444" y2="262" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+    <line x1="444" y1="248" x2="430" y2="258" stroke="#334155" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="444" y1="248" x2="459" y2="252" stroke="#334155" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M468,226 c-3,-8 -15,-7 -15,2 c0,7 8,11 15,17 c7,-6 15,-10 15,-17 c0,-9 -12,-10 -15,-2 z" fill="#f43f5e"/>
+    <text x="498" y="200" text-anchor="middle" font-size="11.5" font-weight="800" fill="#be123c">願い(核の価値)は持ったまま</text>
+    <path d="M250,255 Q300,292 344,312" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#vb-ar)"/>
+    <!-- 6つの限界 -->
+    <text x="60" y="446" font-size="12.5" font-weight="800" fill="#334155">到達を阻む「6つの限界」を明確化する:</text>
+    <rect x="60" y="458" width="118" height="30" rx="15" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><text x="119" y="478" text-anchor="middle" font-size="11.5" fill="#475569">① 身体的限界</text>
+    <rect x="188" y="458" width="118" height="30" rx="15" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><text x="247" y="478" text-anchor="middle" font-size="11.5" fill="#475569">② 精神的限界</text>
+    <rect x="316" y="458" width="140" height="30" rx="15" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><text x="386" y="478" text-anchor="middle" font-size="11.5" fill="#475569">③ 医学的治療の限界</text>
+    <rect x="466" y="458" width="104" height="30" rx="15" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><text x="518" y="478" text-anchor="middle" font-size="11.5" fill="#475569">④ 看護の限界</text>
+    <rect x="580" y="458" width="118" height="30" rx="15" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><text x="639" y="478" text-anchor="middle" font-size="11.5" fill="#475569">⑤ 経済的な限界</text>
+    <rect x="708" y="458" width="130" height="30" rx="15" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><text x="773" y="478" text-anchor="middle" font-size="11.5" fill="#475569">⑥ 医療制度の限界</text>
+  </svg>
+  <figcaption>図2-3 願いの着地し直し — 否定されるのは願いではなく、現実と合わなくなった到達点だけ。再設定したら「到達可能か?」の問いに戻って再判定する。</figcaption>
+  </figure>
+
+  <details class="note"><summary>【補足】具体例で考える</summary><div class="body">
+  例えば「マラソン大会にもう一度出たい」というVisionが心不全のために到達不可能だとしても、その核にある願いが「走る仲間とのつながり」なら、「大会運営として仲間と関わり続ける」という到達点に着地できるかもしれません。否定されるべきは願いではなく、現実と合わなくなった到達点だけです。<br>
+  ③医学的治療の限界の判断では、治療の<strong>4パターン</strong>(治癒/寛解/維持/緩和)が判断材料になります。支援によってVisionが再設定されたら、マップの矢印は<strong>「到達可能か?」の問いへ戻り</strong>、もう一度現実性を確かめます。
+  </div></details>
+</section>
+<section id="ch2b" aria-label="第2章つづき">
+  <h3>2-4 患者が自分でVisionを決められない・示せない・示さないとき</h3>
+  <p class="mapref">マップ対応:[119][120][126][122][123][124][125][121]</p>
+  <p>意識障害、認知機能の低下、あるいは本人が示そうとしない——患者が<strong>自分で決めたり、示すことができない、もしくはしない</strong>場合があります。それでも看護は方向を失うわけにはいきません。このとき看護チームは、<strong>もっともらしい患者の「人生のvision」を暫定的に決めます</strong>。手がかりには優先順位があります。</p>
+
+  <figure class="fig">
+  <svg viewBox="0 0 880 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="もっともらしいVisionの手がかりの優先順位を示す同心円。本人に近いほど優先する">
+    <defs>
+      <filter id="cc-sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.14"/></filter>
+      <marker id="cc-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/></marker>
+    </defs>
+    <text x="250" y="32" text-anchor="middle" font-size="13" font-weight="800" fill="#334155">手がかりの優先順位(同心円)</text>
+    <circle cx="250" cy="256" r="206" fill="#ccfbf1" stroke="#fff" stroke-width="2.5"/>
+    <circle cx="250" cy="256" r="166" fill="#99f6e4" stroke="#fff" stroke-width="2.5"/>
+    <circle cx="250" cy="256" r="126" fill="#5eead4" stroke="#fff" stroke-width="2.5"/>
+    <circle cx="250" cy="256" r="86" fill="#2dd4bf" stroke="#fff" stroke-width="2.5"/>
+    <circle cx="250" cy="256" r="46" fill="#0f766e" stroke="#fff" stroke-width="2.5" filter="url(#cc-sh)"/>
+    <text x="250" y="252" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">本人の</text>
+    <text x="250" y="270" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">「いま」</text>
+    <line x1="264" y1="216" x2="505" y2="85" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <line x1="308" y1="197" x2="505" y2="160" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <line x1="365" y1="213" x2="505" y2="235" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <line x1="411" y1="269" x2="505" y2="310" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <line x1="433" y1="340" x2="505" y2="385" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <g>
+      <rect x="505" y="59" width="355" height="52" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#cc-sh)"/>
+      <circle cx="530" cy="85" r="14" fill="#0f766e"/><text x="530" y="90" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">1</text>
+      <text x="554" y="81" font-size="13" font-weight="800" fill="#1f2937">本人の現在の非言語表現</text>
+      <text x="554" y="101" font-size="10.5" fill="#64748b">表情・視線・身体の動き — いまの本人のサイン</text>
+    </g>
+    <g>
+      <rect x="505" y="134" width="355" height="52" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#cc-sh)"/>
+      <circle cx="530" cy="160" r="14" fill="#0d9488"/><text x="530" y="165" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">2</text>
+      <text x="554" y="156" font-size="13" font-weight="800" fill="#1f2937">本人の過去の言動</text>
+      <text x="554" y="176" font-size="10.5" fill="#64748b">元気だった頃に何を語り、どう生きてきたか</text>
+    </g>
+    <g>
+      <rect x="505" y="209" width="355" height="52" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#cc-sh)"/>
+      <circle cx="530" cy="235" r="14" fill="#14b8a6"/><text x="530" y="240" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">3</text>
+      <text x="554" y="231" font-size="13" font-weight="800" fill="#1f2937">主たる代理人(家族・後見人)</text>
+      <text x="554" y="251" font-size="10.5" fill="#64748b">本人をよく知る代理人の語り</text>
+    </g>
+    <g>
+      <rect x="505" y="284" width="355" height="52" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#cc-sh)"/>
+      <circle cx="530" cy="310" r="14" fill="#2dd4bf"/><text x="530" y="315" text-anchor="middle" font-size="12.5" font-weight="800" fill="#115e59">4</text>
+      <text x="554" y="306" font-size="13" font-weight="800" fill="#1f2937">多職種チームの観察</text>
+      <text x="554" y="326" font-size="10.5" fill="#64748b">チームの目で見えてくるもの</text>
+    </g>
+    <g>
+      <rect x="505" y="359" width="355" height="52" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#cc-sh)"/>
+      <circle cx="530" cy="385" r="14" fill="#99f6e4"/><text x="530" y="390" text-anchor="middle" font-size="12.5" font-weight="800" fill="#115e59">5</text>
+      <text x="554" y="381" font-size="13" font-weight="800" fill="#1f2937">文化的・宗教的背景</text>
+      <text x="554" y="401" font-size="10.5" fill="#64748b">属する文化・宗教から推定されるもの</text>
+    </g>
+    <path d="M85,442 Q140,390 196,318" fill="none" stroke="#0f766e" stroke-width="3.5" marker-end="url(#cc-ar)"/>
+    <text x="62" y="416" font-size="12" font-weight="800" fill="#0f766e">本人に近いほど</text>
+    <text x="62" y="436" font-size="12" font-weight="800" fill="#0f766e">優先する</text>
+  </svg>
+  <figcaption>図2-4 もっともらしいVisionの手がかり — 中心(本人のいま)に近い手がかりほど優先。遠い手がかりは最後の補助にとどめる。</figcaption>
+  </figure>
+
+  <p>もっともらしいVisionが決まったら、<strong>それで前に進みます。ただし、今後常にその妥当性を検討し続けます</strong>。「暫定」という言葉を忘れないでください。後の章(Check・Act)で、このVisionの妥当性は繰り返し再点検されます。ここから先は、自分でVisionを示せた患者と同じ道(2-5)に合流します。</p>
+  <div class="v7"><span class="v7tag">ver.7</span><p style="margin:4px 0">手がかりの「優先2:過去の言動」には、<b>事前指示書・ACP(人生会議)の記録など、文書化された意思</b>が含まれます。<b>文書化された意思は、その場の口頭の言動より重視</b>します。</p></div>
+
+  <h3>2-5 問題を確定する</h3>
+  <p class="mapref">マップ対応:[70][71][85]〜[104]</p>
+  <p>Visionが定まったら、<strong>「人生のVision」と「当面の目的」を明確にし、それらの達成を阻害する事項を「問題」として抽出</strong>します。問題の定義はシンプルです。</p>
+  <div class="bigquote">「人生のVision」達成を阻害している要因 = 問題<br>当面の目的達成を阻害している要因 = 問題</div>
+  <details class="note"><summary>【補足】問題は「悪いところ探し」ではない</summary><div class="body">
+  このマップでは、問題は「患者の悪いところ探し」ではありません。Visionと目的という<strong>行き先が先にあって、その道をふさいでいるものが問題</strong>です。行き先が変われば、何が問題かも変わります。
+  </div></details>
+
+  <h4>仮の問題から真の問題へ — 2段階の絞り込み</h4>
+
+  <figure class="fig">
+  <svg viewBox="0 0 880 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="仮の問題を広く挙げ、2つのフィルタで真の問題へ絞り込むファネルの図">
+    <defs>
+      <filter id="fn-sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.14"/></filter>
+      <marker id="fn-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+      <linearGradient id="fn-rose" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f43f5e"/><stop offset="1" stop-color="#9f1239"/></linearGradient>
+    </defs>
+    <text x="150" y="40" font-size="12.5" font-weight="800" fill="#64748b">① 広く、たくさん考える =「仮の問題」</text>
+    <g font-size="12" fill="#475569">
+      <rect x="200" y="56" width="76" height="30" rx="15" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><text x="238" y="76" text-anchor="middle">痛み?</text>
+      <rect x="288" y="56" width="76" height="30" rx="15" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><text x="326" y="76" text-anchor="middle">転倒?</text>
+      <rect x="376" y="56" width="76" height="30" rx="15" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><text x="414" y="76" text-anchor="middle">不眠?</text>
+      <rect x="464" y="56" width="76" height="30" rx="15" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><text x="502" y="76" text-anchor="middle">栄養?</text>
+      <rect x="552" y="56" width="76" height="30" rx="15" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><text x="590" y="76" text-anchor="middle">不安?</text>
+      <rect x="244" y="94" width="76" height="30" rx="15" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><text x="282" y="114" text-anchor="middle">感染?</text>
+      <rect x="332" y="94" width="76" height="30" rx="15" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><text x="370" y="114" text-anchor="middle">皮膚?</text>
+      <rect x="420" y="94" width="76" height="30" rx="15" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><text x="458" y="114" text-anchor="middle">孤立?</text>
+      <rect x="508" y="94" width="76" height="30" rx="15" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><text x="546" y="114" text-anchor="middle">服薬?</text>
+    </g>
+    <path d="M440,128 L440,150" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#fn-ar)"/>
+    <!-- ファネル -->
+    <polygon points="250,156 630,156 545,254 335,254" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2" filter="url(#fn-sh)"/>
+    <text x="440" y="196" text-anchor="middle" font-size="13.5" font-weight="800" fill="#075985">フィルタ1 支持する根拠があるか?</text>
+    <text x="440" y="222" text-anchor="middle" font-size="11" fill="#0369a1">科学的客観性をもった根拠で確かめる</text>
+    <path d="M440,258 L440,276" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#fn-ar)"/>
+    <polygon points="335,282 545,282 495,372 385,372" fill="#ede9fe" stroke="#a78bfa" stroke-width="2" filter="url(#fn-sh)"/>
+    <text x="440" y="318" text-anchor="middle" font-size="13.5" font-weight="800" fill="#5b21b6">フィルタ2 否定する情報がないか?</text>
+    <text x="440" y="344" text-anchor="middle" font-size="11" fill="#6d28d9">反する事実があれば通さない</text>
+    <path d="M440,376 L440,398" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#fn-ar)"/>
+    <rect x="340" y="402" width="200" height="62" rx="14" fill="url(#fn-rose)" filter="url(#fn-sh)"/>
+    <text x="440" y="430" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">真の問題</text>
+    <text x="440" y="452" text-anchor="middle" font-size="10.5" fill="#fecdd3">② 絞り込まれたもの</text>
+    <!-- 保留トレイ -->
+    <path d="M620,205 H684" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#fn-ar)"/>
+    <rect x="688" y="160" width="172" height="120" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="774" y="192" text-anchor="middle" font-size="12.5" font-weight="800" fill="#475569">根拠が足りない</text>
+    <text x="774" y="216" text-anchor="middle" font-size="12.5" font-weight="800" fill="#475569">→「未確定」</text>
+    <text x="774" y="242" text-anchor="middle" font-size="10.5" fill="#64748b">追加の観察を行い</text>
+    <text x="774" y="260" text-anchor="middle" font-size="10.5" fill="#64748b">ながら保留する</text>
+    <!-- 警告 -->
+    <rect x="140" y="490" width="600" height="44" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+    <text x="440" y="518" text-anchor="middle" font-size="13" font-weight="800" fill="#b45309">⚠ 「否定情報が無い」ことだけを根拠にしてはいけない</text>
+  </svg>
+  <figcaption>図2-5 仮の問題 → 真の問題 — 2つのフィルタを通ったものだけが真の問題。根拠不足は捨てずに「未確定」として観察を続ける。</figcaption>
+  </figure>
+
+  <p>そのうえで、<strong>問題を解決して、当面の目的を達成し、「人生のVision」をより早く確実に実現させるためにどうするか、科学的に仮説を立てます</strong>。この仮説は、後のDo(実施)の中で検証されていきます。</p>
+
+  <h4>問題の確定 — ローリング確定と3原則</h4>
+  <p>こうして<strong>問題を確定</strong>します。ただし、この確定は<strong>その時点の作業上の確定=ローリング確定</strong>です。Visionや現実が変われば、戻って確定し直します。「一度決めた問題リストは絶対」ではありません。確定のときは3つの原則に従います。</p>
+  <div class="grid3">
+    <div class="minicard"><span class="num">1</span><h4>介入可能性</h4><p>看護問題は<strong>介入できる形</strong>で設定する。介入できないときは「設定の誤り」と即断せず、(a)介入できる形に言い換える、(b)看護の範囲外なら適切な専門へ委譲・連携する。</p></div>
+    <div class="minicard"><span class="num">2</span><h4>評価可能性</h4><p>介入する問題は<strong>評価できる形</strong>で設定する(達成基準・指標を伴わせる)。評価できないときは、(a)測定できる達成基準へ定義し直す、(b)測れないものは問題から外す・他職種へ移す。</p></div>
+    <div class="minicard"><span class="num">3</span><h4>効率性</h4><p>介入と評価を考えて、効率的に看護をするにはどうまとめる(または分ける)べきかを考え、<strong>問題を統廃合/分割</strong>する。</p></div>
+  </div>
+
+  <h4>問題の時間的分類と優先順位</h4>
+  <p>確定した問題は、「いつ障害となりうるか」で分類します。</p>
+  <div class="pill-list">
+    <span class="pill pill-rose">顕在的問題 = 今、まさに患者が困っていること</span>
+    <span class="pill pill-blue">潜在的問題 = ほぼわかっている(確実性:高)/かもしれない(確実性:低)</span>
+  </div>
+
+  <figure class="fig">
+  <svg viewBox="0 0 880 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="問題対応の優先順位を示す表彰台の図">
+    <defs><filter id="pp-sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.18"/></filter></defs>
+    <text x="440" y="40" text-anchor="middle" font-size="15" font-weight="800" fill="#334155">問題対応の優先順位</text>
+    <!-- 1位 -->
+    <g filter="url(#pp-sh)">
+      <polygon points="90,108 420,108 440,96 110,96" fill="#f87171"/>
+      <polygon points="420,108 440,96 440,256 420,268" fill="#b91c1c"/>
+      <rect x="90" y="108" width="330" height="160" fill="#ef4444"/>
+    </g>
+    <text x="255" y="146" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">優先順位 1位</text>
+    <text x="255" y="182" text-anchor="middle" font-size="17" font-weight="900" fill="#fff">ABCDEに直結する問題</text>
+    <text x="255" y="214" text-anchor="middle" font-size="12" fill="#fee2e2">生命に直結するものが常に最優先</text>
+    <text x="255" y="238" text-anchor="middle" font-size="11" fill="#fecaca">(前提条件1:生きていることが何よりも大切)</text>
+    <!-- 2位 -->
+    <g filter="url(#pp-sh)">
+      <polygon points="460,160 770,160 790,148 480,148" fill="#fb923c"/>
+      <polygon points="770,160 790,148 790,256 770,268" fill="#c2410c"/>
+      <rect x="460" y="160" width="310" height="108" fill="#f97316"/>
+    </g>
+    <text x="615" y="194" text-anchor="middle" font-size="13.5" font-weight="800" fill="#fff">優先順位 2位</text>
+    <text x="615" y="224" text-anchor="middle" font-size="14.5" font-weight="900" fill="#fff">活動性の症状・状態/患者の望み</text>
+    <!-- 帯 -->
+    <rect x="90" y="292" width="700" height="48" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+    <text x="440" y="322" text-anchor="middle" font-size="13.5" font-weight="800" fill="#b91c1c">原則:顕在的問題 > 潜在的問題(いま困っていることが優先)</text>
+    <rect x="90" y="352" width="700" height="48" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="440" y="382" text-anchor="middle" font-size="13.5" font-weight="700" fill="#475569">それ以降:当面の目的達成に影響のある順</text>
+  </svg>
+  <figcaption>図2-6 優先順位 — 複数の問題に同時に全力では取り組めない。生命(ABCDE)が常に1位。</figcaption>
+  </figure>
+  <div class="v7"><span class="v7tag">ver.7</span><p style="margin:4px 0"><b>順位が競合したときの適用順を明確化しました。</b>①「ABCDEに直結」は<b>顕在・潜在を問わず最優先</b>(潜在的でも生命に直結するリスクは1位)。②「顕在型&gt;潜在型」は<b>1位・2位を適用した後、同順位内の順序づけ</b>に使い、潜在型の中では<b>確実性が高いもの</b>を上位に。③2位内で「活動性の症状・状態」と「患者の望み」が対立するときは、<b>生命・安全を損なわない範囲で患者の望みを尊重し、合意形成</b>を図ります。</p></div>
+
+  <h4>それでも問題が確定できないとき — 「とりあえず」の安全弁</h4>
+  <p>情報が足りない。問題が見当たらない。<strong>それでも問題が確定できない!</strong> ——そういうときがあります。このマップは、そこで立ち止まらないための安全弁を用意しています。</p>
+
+  <figure class="fig">
+  <svg viewBox="0 0 880 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="問題が確定できないときの安全弁。ABCDEの不安定なところ、なければ今困っていることを問題として前に進む">
+    <defs>
+      <filter id="sv-sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.14"/></filter>
+      <marker id="sv-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+      <linearGradient id="sv-green" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22c55e"/><stop offset="1" stop-color="#15803d"/></linearGradient>
+    </defs>
+    <rect x="40" y="106" width="200" height="96" rx="14" fill="#fff1f2" stroke="#be123c" stroke-width="2.5" filter="url(#sv-sh)"/>
+    <text x="140" y="144" text-anchor="middle" font-size="13.5" font-weight="800" fill="#be123c">それでも問題が</text>
+    <text x="140" y="168" text-anchor="middle" font-size="13.5" font-weight="800" fill="#be123c">確定できない!</text>
+    <path d="M240,154 L284,154" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#sv-ar)"/>
+    <rect x="288" y="36" width="280" height="108" rx="14" fill="#fffbeb" stroke="#f59e0b" stroke-width="2" filter="url(#sv-sh)"/>
+    <text x="428" y="66" text-anchor="middle" font-size="12.5" font-weight="800" fill="#b45309">とりあえず ①</text>
+    <text x="428" y="94" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1f2937">ABCDEの順で</text>
+    <text x="428" y="118" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1f2937">不安定なところを問題とする</text>
+    <path d="M428,148 L428,176" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#sv-ar)"/>
+    <text x="446" y="170" font-size="11" font-weight="700" fill="#64748b">ABCDEが安定していれば</text>
+    <rect x="288" y="180" width="280" height="104" rx="14" fill="#fffbeb" stroke="#f59e0b" stroke-width="2" filter="url(#sv-sh)"/>
+    <text x="428" y="210" text-anchor="middle" font-size="12.5" font-weight="800" fill="#b45309">とりあえず ②</text>
+    <text x="428" y="238" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1f2937">今、患者が困っていることを</text>
+    <text x="428" y="262" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1f2937">問題として前に進む</text>
+    <path d="M568,98 H648 V140" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#sv-ar)"/>
+    <path d="M568,232 H648 V190" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#sv-ar)"/>
+    <rect x="608" y="144" width="240" height="84" rx="14" fill="url(#sv-green)" filter="url(#sv-sh)"/>
+    <text x="728" y="178" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">堂々と3点セットの決定へ</text>
+    <text x="728" y="204" text-anchor="middle" font-size="10.5" fill="#dcfce7">問題はローリング確定 — 進みながら確定し直す</text>
+  </svg>
+  <figcaption>図2-7 安全弁 — マップには「止まらないための仕組み」が組み込まれている。とりあえずの問題を置いたら、堂々と前へ。</figcaption>
+  </figure>
+</section>
+<section id="ch2c" aria-label="第2章 計画立案">
+  <h3>2-6 計画を立てる</h3>
+  <p class="mapref">マップ対応:[72]〜[84]</p>
+  <p>問題が確定したら、<strong>当面の目的をより早く、確実に達成でき、「人生のVision」を実現するために、問題にどう対応すべきかを決めます(問題の解決目標)</strong>。ここで決定する次の3点セットが<strong>Plan</strong>です。</p>
+  <div class="grid3">
+    <div class="minicard"><span class="num">1</span><h4>具体的な看護介入計画</h4><p>問題を解決し、当面の目的達成に向けた計画。</p></div>
+    <div class="minicard"><span class="num">2</span><h4>具体的な目標</h4><p>計画の進行度合いを評価するための目標。<strong>主語は患者</strong>。</p></div>
+    <div class="minicard"><span class="num">3</span><h4>目標達成までの期日</h4><p>期限のない目標は評価できない。</p></div>
+  </div>
+  <p>計画の行動手順は、<strong>担い手ごとに7つに区分</strong>して整理します。看護師の介入は7区分のうちの1つにすぎません。</p>
+
+  <figure class="fig">
+  <svg viewBox="0 0 880 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="計画というチームの作戦を囲む7つの担い手の円卓図">
+    <defs>
+      <radialGradient id="st-c" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#1e40af"/></radialGradient>
+      <filter id="st-sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.18"/></filter>
+    </defs>
+    <g stroke="#cbd5e1" stroke-width="1.5">
+      <line x1="440" y1="260" x2="440" y2="80"/><line x1="440" y1="260" x2="299" y2="148"/>
+      <line x1="440" y1="260" x2="264" y2="300"/><line x1="440" y1="260" x2="362" y2="422"/>
+      <line x1="440" y1="260" x2="518" y2="422"/><line x1="440" y1="260" x2="616" y2="300"/>
+      <line x1="440" y1="260" x2="581" y2="148"/>
+    </g>
+    <circle cx="440" cy="260" r="86" fill="url(#st-c)" filter="url(#st-sh)"/>
+    <text x="440" y="248" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">計画 = チームの作戦</text>
+    <text x="440" y="272" text-anchor="middle" font-size="10.5" fill="#dbeafe">患者のVisionと</text>
+    <text x="440" y="290" text-anchor="middle" font-size="10.5" fill="#dbeafe">当面の目的のために</text>
+    <circle cx="440" cy="80" r="46" fill="#fff" stroke="#64748b" stroke-width="2" filter="url(#st-sh)"/>
+    <text x="440" y="78" text-anchor="middle" font-size="12.5" font-weight="800" fill="#334155">医師による</text>
+    <text x="440" y="96" text-anchor="middle" font-size="12.5" font-weight="800" fill="#334155">治療介入</text>
+    <circle cx="299" cy="148" r="46" fill="#f0fdfa" stroke="#0d9488" stroke-width="3" filter="url(#st-sh)"/>
+    <text x="299" y="146" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f766e">看護師による</text>
+    <text x="299" y="164" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f766e">看護介入</text>
+    <rect x="180" y="62" width="146" height="26" rx="13" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5"/>
+    <text x="253" y="80" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">立案者・調整者</text>
+    <line x1="268" y1="88" x2="288" y2="112" stroke="#0d9488" stroke-width="1.5"/>
+    <circle cx="264" cy="300" r="46" fill="#fff1f2" stroke="#be123c" stroke-width="3" filter="url(#st-sh)"/>
+    <text x="264" y="298" text-anchor="middle" font-size="12.5" font-weight="800" fill="#be123c">患者自身の</text>
+    <text x="264" y="316" text-anchor="middle" font-size="12.5" font-weight="800" fill="#be123c">頑張り</text>
+    <rect x="40" y="356" width="186" height="26" rx="13" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5"/>
+    <text x="133" y="374" text-anchor="middle" font-size="11.5" font-weight="800" fill="#be123c">患者自身もチームの一員!</text>
+    <line x1="170" y1="354" x2="232" y2="330" stroke="#fda4af" stroke-width="1.5"/>
+    <circle cx="362" cy="422" r="46" fill="#fff" stroke="#64748b" stroke-width="2" filter="url(#st-sh)"/>
+    <text x="362" y="420" text-anchor="middle" font-size="12.5" font-weight="800" fill="#334155">その他</text>
+    <text x="362" y="438" text-anchor="middle" font-size="12.5" font-weight="800" fill="#334155">コメディカル</text>
+    <circle cx="518" cy="422" r="46" fill="#fff" stroke="#64748b" stroke-width="2" filter="url(#st-sh)"/>
+    <text x="518" y="414" text-anchor="middle" font-size="12.5" font-weight="800" fill="#334155">共同での介入</text>
+    <text x="518" y="434" text-anchor="middle" font-size="9" fill="#64748b">医師・看護師・</text>
+    <text x="518" y="447" text-anchor="middle" font-size="9" fill="#64748b">コメディカル</text>
+    <circle cx="616" cy="300" r="46" fill="#fff" stroke="#64748b" stroke-width="2" filter="url(#st-sh)"/>
+    <text x="616" y="298" text-anchor="middle" font-size="12.5" font-weight="800" fill="#334155">医療以外の</text>
+    <text x="616" y="316" text-anchor="middle" font-size="12.5" font-weight="800" fill="#334155">介入</text>
+    <circle cx="581" cy="148" r="46" fill="#fff" stroke="#64748b" stroke-width="2" filter="url(#st-sh)"/>
+    <text x="581" y="146" text-anchor="middle" font-size="12.5" font-weight="800" fill="#334155">家族の</text>
+    <text x="581" y="164" text-anchor="middle" font-size="12.5" font-weight="800" fill="#334155">支援</text>
+    <text x="745" y="468" text-anchor="middle" font-size="11.5" fill="#64748b">看護師の介入は</text>
+    <text x="745" y="488" text-anchor="middle" font-size="11.5" fill="#64748b">7区分のうちの1つ</text>
+  </svg>
+  <figcaption>図2-8 行動手順の7つの担い手 — 計画は医師・コメディカル・家族・そして患者自身を含めたチーム全体の「作戦」。看護師は立案者・調整者でもある。</figcaption>
+  </figure>
+  <div class="v7"><span class="v7tag">ver.7</span><p style="margin:4px 0">2-2で抽出した<b>「患者の強み」は、ここで計画に活かします</b>——「患者自身の頑張り」「家族の支援」などの担い手に強みを組み込むことで、回復を支える力を計画の推進力に変えます(弱みだけでなく強みも使う)。また、ここで扱う目的・目標の<b>言葉の階層</b>を整理しておきます:<b>人生のVision(方角)＞当面の目的(ケース全体の到達点)＞問題介入の目的(問題ごと)＞目標(主語は患者)＞期待される結果(段階的な目標+期日)</b>。上位が変われば下位を見直します。</p></div>
+
+  <p>そして、ゴールまでを段階に区切り、<strong>期待される結果(段階的な目標)</strong>と<strong>具体的な期限</strong>を設定します。</p>
+
+  <figure class="fig">
+  <svg viewBox="0 0 880 410" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="期限つきの段階的な目標を一段ずつ上って当面の目的に至る階段の図">
+    <defs>
+      <filter id="gs-sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.14"/></filter>
+      <marker id="gs-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    </defs>
+    <rect x="60" y="26" width="340" height="40" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="230" y="52" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e40af">目標の主語は患者 — 「患者が〜できる」の形で</text>
+    <g filter="url(#gs-sh)">
+      <rect x="80" y="275" width="150" height="85" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.5"/>
+      <rect x="230" y="220" width="150" height="140" fill="#bfdbfe" stroke="#93c5fd" stroke-width="1.5"/>
+      <rect x="380" y="165" width="150" height="195" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.5"/>
+      <rect x="530" y="110" width="150" height="250" fill="#bfdbfe" stroke="#93c5fd" stroke-width="1.5"/>
+      <rect x="680" y="96" width="160" height="264" fill="#86efac" stroke="#4ade80" stroke-width="1.5"/>
+    </g>
+    <text x="155" y="304" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e40af">期待される結果 1</text>
+    <text x="155" y="326" text-anchor="middle" font-size="10.5" fill="#475569">期日:◯月◯日</text>
+    <text x="305" y="249" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e40af">期待される結果 2</text>
+    <text x="305" y="271" text-anchor="middle" font-size="10.5" fill="#475569">期日:◯月◯日</text>
+    <text x="455" y="194" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e40af">期待される結果 3</text>
+    <text x="455" y="216" text-anchor="middle" font-size="10.5" fill="#475569">期日:◯月◯日</text>
+    <text x="605" y="139" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e40af">期待される結果 4</text>
+    <text x="605" y="161" text-anchor="middle" font-size="10.5" fill="#475569">期日:◯月◯日</text>
+    <line x1="760" y1="30" x2="760" y2="96" stroke="#15803d" stroke-width="3"/>
+    <polygon points="760,30 826,43 760,56" fill="#16a34a"/>
+    <text x="760" y="128" text-anchor="middle" font-size="13" font-weight="800" fill="#15803d">当面の目的</text>
+    <text x="760" y="150" text-anchor="middle" font-size="10.5" fill="#166534">(その先に人生のVision)</text>
+    <circle cx="125" cy="242" r="9" fill="#334155"/>
+    <line x1="125" y1="251" x2="125" y2="271" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+    <path d="M160,250 L300,196 L450,141 L600,86 L700,62" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#gs-ar)"/>
+    <line x1="40" y1="360" x2="850" y2="360" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+    <text x="440" y="394" text-anchor="middle" font-size="12.5" font-weight="800" fill="#b45309">期限のない目標は評価できない(原則2)— 期限を切るから、Check(評価)が可能になる</text>
+  </svg>
+  <figcaption>図2-9 段階的な目標 — ゴールまでを期限つきの段に区切る。一段ずつの達成が評価の足がかりになる。</figcaption>
+  </figure>
+
+  <p>これでPlanは完成です。いよいよ実施(Do)へ進みます。</p>
+</section>
+
+<!-- ============ 第3章 Do ============ -->
+<section id="ch3">
+  <div class="ch-head c-do"><span class="ch-num">第3章</span><h2>Do — 計画の実施(OODAループ)</h2><span class="ch-en">DO</span></div>
+
+  <h3>3-1 機動看護過程 — 動きながら考え続ける</h3>
+  <p class="mapref">マップ対応:[0][1]</p>
+  <p>計画ができたら実施します。ただし、計画を上から順に機械的にこなすのではありません。臨床の状況は刻々と変わります。このマップは、Doの中身を<strong>機動看護過程(OODA LOOP)</strong>として描きます。患者の「人生のVision」および当面の目標・目的達成に向けて、<strong>「観察」「方向付け」「意思決定」「行動」という4つの段階を繰り返すことで、状況に応じた迅速かつ効果的な意思決定を行う看護過程</strong>です。</p>
+
+  <figure class="fig">
+  <svg viewBox="0 0 880 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="大きな周回はPDCA、Doの中は高速OODAという二重ループの構造図">
+    <defs>
+      <filter id="dl-sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.16"/></filter>
+      <marker id="dl-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
+    </defs>
+    <text x="235" y="44" text-anchor="middle" font-size="15" font-weight="800" fill="#334155">大きな周回 = PDCA</text>
+    <text x="235" y="68" text-anchor="middle" font-size="11.5" fill="#64748b">月単位の「航路」をたどる</text>
+    <circle cx="235" cy="225" r="115" fill="none" stroke="#e2e8f0" stroke-width="24"/>
+    <path d="M316,144 A115,115 0 0 1 316,306" fill="none" stroke="#94a3b8" stroke-width="3" marker-end="url(#dl-ar)"/>
+    <path d="M154,306 A115,115 0 0 1 154,144" fill="none" stroke="#94a3b8" stroke-width="3" marker-end="url(#dl-ar)"/>
+    <circle cx="235" cy="110" r="34" fill="#2563eb" filter="url(#dl-sh)"/><text x="235" y="116" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">Plan</text>
+    <circle cx="350" cy="225" r="34" fill="#ea580c" stroke="#7c2d12" stroke-width="2.5" filter="url(#dl-sh)"/><text x="350" y="231" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">Do</text>
+    <circle cx="235" cy="340" r="34" fill="#7c3aed" filter="url(#dl-sh)"/><text x="235" y="346" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">Check</text>
+    <circle cx="120" cy="225" r="34" fill="#16a34a" filter="url(#dl-sh)"/><text x="120" y="231" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">Act</text>
+    <text x="640" y="44" text-anchor="middle" font-size="15" font-weight="800" fill="#c2410c">Doの中 = 高速OODA</text>
+    <text x="640" y="68" text-anchor="middle" font-size="11.5" fill="#9a3412">分・時間単位の「操縦」</text>
+    <line x1="376" y1="202" x2="552" y2="142" stroke="#f97316" stroke-width="2" stroke-dasharray="6 5"/>
+    <line x1="376" y1="248" x2="552" y2="308" stroke="#f97316" stroke-width="2" stroke-dasharray="6 5"/>
+    <circle cx="640" cy="225" r="92" fill="#fff7ed" stroke="#fdba74" stroke-width="22"/>
+    <circle cx="640" cy="133" r="27" fill="#fff" stroke="#ea580c" stroke-width="2.5" filter="url(#dl-sh)"/>
+    <text x="640" y="129" text-anchor="middle" font-size="11" font-weight="900" fill="#c2410c">O</text><text x="640" y="143" text-anchor="middle" font-size="9" fill="#9a3412">観察</text>
+    <circle cx="732" cy="225" r="27" fill="#fff" stroke="#ea580c" stroke-width="2.5" filter="url(#dl-sh)"/>
+    <text x="732" y="221" text-anchor="middle" font-size="11" font-weight="900" fill="#c2410c">O</text><text x="732" y="235" text-anchor="middle" font-size="9" fill="#9a3412">方向付け</text>
+    <circle cx="640" cy="317" r="27" fill="#fff" stroke="#ea580c" stroke-width="2.5" filter="url(#dl-sh)"/>
+    <text x="640" y="313" text-anchor="middle" font-size="11" font-weight="900" fill="#c2410c">D</text><text x="640" y="327" text-anchor="middle" font-size="9" fill="#9a3412">決定</text>
+    <circle cx="548" cy="225" r="27" fill="#fff" stroke="#ea580c" stroke-width="2.5" filter="url(#dl-sh)"/>
+    <text x="548" y="221" text-anchor="middle" font-size="11" font-weight="900" fill="#c2410c">A</text><text x="548" y="235" text-anchor="middle" font-size="9" fill="#9a3412">行動</text>
+    <text x="640" y="220" text-anchor="middle" font-size="14" font-weight="900" fill="#c2410c">OODA</text>
+    <text x="640" y="242" text-anchor="middle" font-size="10" font-weight="700" fill="#9a3412">決して止まるな!</text>
+    <text x="440" y="400" text-anchor="middle" font-size="12.5" font-weight="700" fill="#475569">じっくり計画して動くPDCAの「Do」の中で、動きながら考える高速OODAが回り続ける</text>
+  </svg>
+  <figcaption>図3-1 二重ループの構造 — 月単位の航路はPDCAで定め、分・時間単位の操縦はOODAで行う。</figcaption>
+  </figure>
+
+  <details class="note"><summary>【補足】OODAループとは</summary><div class="body">
+  もともと戦闘機パイロットの意思決定モデルとして生まれた考え方です。じっくり計画してから動くPDCAサイクルと違い、<strong>動きながら観察し、考え、また動く</strong>ための高速ループです。
+  </div></details>
+
+  <div class="bigquote">このループの合言葉 — 決して止まるな!</div>
+  <p>これは「関わっている間は駆動エンジンを回し続けよ」という意味です。<strong>看護過程に終わりが無いという意味ではありません。</strong>大きな流れ(マクロ)では、「<strong>当面の目的の達成+問題の全解決/適切な移管</strong>」をもって看護介入は終了します。終わりはある。しかし患者と関わっている間は、観察と判断のエンジンを止めてはいけない、ということです。</p>
+
+  <figure class="fig">
+  <svg viewBox="0 0 880 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="観察・方向付け・決定・行動の4つを循環するOODAループの詳細図。何もしない、とりあえずの近道も描かれている">
+    <defs>
+      <radialGradient id="oo-b" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#93c5fd"/><stop offset="1" stop-color="#1d4ed8"/></radialGradient>
+      <radialGradient id="oo-y" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fcd34d"/><stop offset="1" stop-color="#b45309"/></radialGradient>
+      <radialGradient id="oo-g" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#86efac"/><stop offset="1" stop-color="#15803d"/></radialGradient>
+      <radialGradient id="oo-r" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fda4af"/><stop offset="1" stop-color="#be123c"/></radialGradient>
+      <filter id="oo-sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.25"/></filter>
+      <marker id="oo-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f97316"/></marker>
+      <marker id="oo-ar-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+      <marker id="oo-ar-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#be123c"/></marker>
+    </defs>
+    <path d="M481,145 A170,170 0 0 1 605,269" fill="none" stroke="#f97316" stroke-width="5" marker-end="url(#oo-ar)"/>
+    <path d="M605,351 A170,170 0 0 1 481,475" fill="none" stroke="#f97316" stroke-width="5" marker-end="url(#oo-ar)"/>
+    <path d="M399,475 A170,170 0 0 1 275,351" fill="none" stroke="#f97316" stroke-width="5" marker-end="url(#oo-ar)"/>
+    <path d="M275,269 A170,170 0 0 1 399,145" fill="none" stroke="#f97316" stroke-width="5" marker-end="url(#oo-ar)"/>
+    <!-- 何もしない -->
+    <path d="M583,262 Q525,205 492,183" fill="none" stroke="#64748b" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#oo-ar-s)"/>
+    <text x="620" y="206" font-size="10.5" font-weight="700" fill="#475569">「何もしない」(経過観察)</text>
+    <text x="620" y="224" font-size="10.5" fill="#64748b">→ 観察を続ける</text>
+    <!-- とりあえず -->
+    <path d="M554,332 Q440,398 328,332" fill="none" stroke="#be123c" stroke-width="3.5" stroke-dasharray="9 6" marker-end="url(#oo-ar-r)"/>
+    <text x="440" y="416" text-anchor="middle" font-size="11.5" font-weight="800" fill="#be123c">「とりあえず」— 切迫時は意思決定を飛ばして行動へ直行</text>
+    <!-- Decide→Observe -->
+    <path d="M406,430 Q335,310 408,190" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#oo-ar-s)"/>
+    <rect x="318" y="294" width="68" height="34" rx="8" fill="#fff" opacity="0.9"/>
+    <text x="352" y="308" text-anchor="middle" font-size="9.5" fill="#475569">観察に戻る</text>
+    <text x="352" y="322" text-anchor="middle" font-size="9.5" fill="#475569">こともある</text>
+    <!-- 中央 -->
+    <circle cx="440" cy="300" r="46" fill="#1e293b" filter="url(#oo-sh)"/>
+    <text x="440" y="295" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">決して</text>
+    <text x="440" y="315" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">止まるな!</text>
+    <!-- ノード -->
+    <circle cx="440" cy="140" r="56" fill="url(#oo-b)" filter="url(#oo-sh)"/>
+    <text x="440" y="128" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">Observe</text>
+    <text x="440" y="148" text-anchor="middle" font-size="12.5" font-weight="700" fill="#dbeafe">観察</text>
+    <text x="440" y="166" text-anchor="middle" font-size="9.5" fill="#bfdbfe">生のデータ(客観的)</text>
+    <circle cx="610" cy="310" r="56" fill="url(#oo-y)" filter="url(#oo-sh)"/>
+    <text x="610" y="298" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">Orient</text>
+    <text x="610" y="318" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fef3c7">方向付け</text>
+    <text x="610" y="336" text-anchor="middle" font-size="9.5" fill="#fde68a">(主観)</text>
+    <circle cx="440" cy="480" r="56" fill="url(#oo-g)" filter="url(#oo-sh)"/>
+    <text x="440" y="468" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">Decide</text>
+    <text x="440" y="488" text-anchor="middle" font-size="12.5" font-weight="700" fill="#dcfce7">決定</text>
+    <text x="440" y="506" text-anchor="middle" font-size="9.5" fill="#bbf7d0">手段・方法</text>
+    <circle cx="270" cy="310" r="56" fill="url(#oo-r)" filter="url(#oo-sh)"/>
+    <text x="270" y="302" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">Act</text>
+    <text x="270" y="324" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fecdd3">行動</text>
+    <text x="130" y="222" text-anchor="middle" font-size="10.5" fill="#64748b">行動が状況を動かし、</text>
+    <text x="130" y="240" text-anchor="middle" font-size="10.5" fill="#64748b">動いた状況が</text>
+    <text x="130" y="258" text-anchor="middle" font-size="10.5" fill="#64748b">新しい観察データになる</text>
+    <text x="742" y="492" text-anchor="middle" font-size="10.5" fill="#64748b">期日が来たら</text>
+    <text x="742" y="510" text-anchor="middle" font-size="10.5" fill="#64748b">Check(第4章)へ</text>
+  </svg>
+  <figcaption>図3-2 機動看護過程(OODAループ)— 「何もしない」と「とりあえず」が正式な選択肢として組み込まれているのが、このマップの臨床的リアリティ。</figcaption>
+  </figure>
+
+  <h3>3-2 Observe — 観察(生のデータ:客観的)</h3>
+  <p class="mapref">マップ対応:[2][10][15][11][16][14][12][13]</p>
+  <p>ループの起点は<strong>観察</strong>です。ここで集めるのは<strong>生のデータ、つまり客観的な事実</strong>です。解釈や評価はまだ加えません。見たまま、聞いたまま、測ったままを集めます。観察の視点は7つ。<strong>土台 → 羅針盤 → 計画</strong>の順で見る癖をつけてください。</p>
+  <div class="obs-group og-base"><div class="g-title">土台(どんな瞬間も最優先)</div>
+    <ol><li><strong>ABCDEに影響は(生命は守られているか)?</strong> — 常に最初の問い</li>
+    <li start="2"><strong>患者の安全・安楽・人権は守られているか?</strong> — 基本最低保証サービス</li></ol></div>
+  <div class="obs-group og-compass"><div class="g-title">2つの羅針盤</div>
+    <ol start="3"><li><strong>患者の「人生のVision」に近づいているか?</strong></li>
+    <li><strong>当面の目標・目的達成に近づいているか?</strong></li></ol></div>
+  <div class="obs-group og-plan"><div class="g-title">計画の検証</div>
+    <ol start="5"><li><strong>仮説・仮の問題の検証ができたか?</strong> — Planで立てた仮説や保留中の仮の問題を確かめる材料が得られたか</li>
+    <li><strong>期待される成果が得られたか?</strong></li>
+    <li><strong>問題は解決されたか?</strong></li></ol></div>
+
+  <div class="v7"><span class="v7tag">ver.7</span><p style="margin:4px 0">この<b>7つの問いは「観察の焦点」=何を見るかの指針</b>です。問いに答える(良くなった/悪くなったと判断する)のは次のOrientの仕事。Observeはあくまで客観的な生のデータを集める段に徹します。</p></div>
+
+  <h3>3-3 Orient — 方向性の決定(主観)</h3>
+  <p class="mapref">マップ対応:[3][8][9]</p>
+  <p>観察で得た生のデータに、今度は<strong>自分の知識・経験で意味を与え、向かうべき方向を決めます</strong>。客観的データを集めるのがObserve、それを主観で解釈し方向づけるのがOrientです。進む道は3つあります。</p>
+  <div class="pill-list">
+    <span class="pill pill-gray">何もしない — 経過観察という立派な判断。観察に戻りループを回し続ける</span>
+    <span class="pill pill-rose">とりあえず — 切迫時は意思決定を飛ばして直接、行動へ</span>
+    <span class="pill pill-blue">Decide(意思決定)へ進む — 方向が定まったら具体的な手段を決める</span>
+  </div>
+
+  <h3>3-4 Decide — 決定(手段・方法)</h3>
+  <p class="mapref">マップ対応:[4]</p>
+  <p>方向性が定まったら、<strong>具体的な手段・方法を決定</strong>します。何を、いつ、どうやって行うか。なお、マップではDecideから観察(Observe)へ戻る矢印も引かれています。手段を検討した結果、「いまは動かず、観察を続ける」という結論に戻ることもあるのです。決定とは「必ず何かを実行すること」ではありません。</p>
+
+  <h3>3-5 Act — 行動</h3>
+  <p class="mapref">マップ対応:[5][7][6]</p>
+  <p>決定した手段を<strong>行動</strong>に移します。行動には2つの顔があります。</p>
+  <div class="grid2">
+    <div class="minicard"><h4 style="color:#be123c">顔1:Vision達成のための行動</h4><p>① <strong>最低保証</strong> — マズローの欲求段階、特に下の2つ(物質的欲求)の保証<br>② <strong>基本サービス</strong> — 生命・安全・安楽・人権の保証<br><span style="font-size:12.5px;color:#94a3b8">どんな高度な看護も、この土台の上でだけ成立する(第1章のメニューを思い出して)</span></p></div>
+    <div class="minicard"><h4 style="color:#c2410c">顔2:状況を動かすこと</h4><p>行動すれば状況が動きます。<strong>好転も悪化も、どちらもありえます</strong>。そして動いた状況は、<strong>観察(Observe)の新しい生のデータになります</strong>。結果が思わしくなくても「失敗」で終わりではなく「次の観察材料」です。</p></div>
+  </div>
+  <p>このOODAループを回しながら計画を実施し、<strong>Planで設定した期日</strong>が来たら、評価(Check)へ進みます。</p>
+
+  <h3>3-6 臨時Check — 期日を待たない評価<span class="v7tag" style="margin-left:8px">ver.7新設</span></h3>
+  <p class="mapref">マップ対応:[143]</p>
+  <p>Checkへの入口は期日だけではありません。<strong>急変や前提の崩壊</strong>——仮説が棄却された、Visionが明らかに変わった、治療方針が大きく転換した——が起きたら、<strong>期日を待たずにCheckへ進みます(臨時Check)</strong>。ただし切り分けが大切です。</p>
+  <div class="grid2">
+    <div class="minicard"><h4 style="color:#c2410c">目の前の危機 → OODAで即応</h4><p>ABCDEを脅かす急変は、その場のOODA(観察→方向付け→決定→行動)で直ちに対応します。</p></div>
+    <div class="minicard"><h4 style="color:#6d28d9">計画・問題そのものの変更 → Check→Actを経る</h4><p>計画や問題リストを書き換える判断は、OODAの中ではなく臨時Check→Actの正式な手続きで行います。</p></div>
+  </div>
+</section>
+<!-- ============ 第4章 Check ============ -->
+<section id="ch4">
+  <div class="ch-head c-check"><span class="ch-num">第4章</span><h2>Check — 看護の評価</h2><span class="ch-en">CHECK</span></div>
+
+  <h3>4-1 評価の入口</h3>
+  <p class="mapref">マップ対応:[31][32][33]</p>
+  <p>期日が来ました。<strong>計画を実施しての評価</strong>を行います。これまでの介入に対する患者の反応や観察したことを、<strong>情報として整理して、判断</strong>します。Checkは、5つの「関所」を順に通り抜けていく多段階の評価です。大事な約束はひとつ——<strong>どの関所で「No」が出ても、評価はそこで打ち切らない。</strong>理由を特定して、必ず次へ進みます。これがこのマップのCheckの最大の特徴です。</p>
+
+  <figure class="fig">
+  <svg viewBox="0 0 880 450" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="評価の5つの関所をすべて通り抜ける図。Noでも打ち切らず理由を特定して次へ進む">
+    <defs>
+      <linearGradient id="cg-goal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#5b21b6"/></linearGradient>
+      <filter id="cg-sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.16"/></filter>
+      <marker id="cg-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    </defs>
+    <text x="44" y="270" font-size="11" font-weight="700" fill="#64748b">期日が来たら</text>
+    <path d="M40,300 H736" fill="none" stroke="#94a3b8" stroke-width="6" marker-end="url(#cg-ar)"/>
+    <!-- ゲート共通 -->
+    <g filter="url(#cg-sh)">
+      <rect x="54" y="180" width="112" height="18" rx="6" fill="#115e59"/><rect x="70" y="196" width="14" height="108" fill="#0f766e"/><rect x="136" y="196" width="14" height="108" fill="#0f766e"/><rect x="66" y="222" width="88" height="10" fill="#14b8a6"/>
+      <rect x="194" y="180" width="112" height="18" rx="6" fill="#115e59"/><rect x="210" y="196" width="14" height="108" fill="#0f766e"/><rect x="276" y="196" width="14" height="108" fill="#0f766e"/><rect x="206" y="222" width="88" height="10" fill="#14b8a6"/>
+      <rect x="334" y="180" width="112" height="18" rx="6" fill="#115e59"/><rect x="350" y="196" width="14" height="108" fill="#0f766e"/><rect x="416" y="196" width="14" height="108" fill="#0f766e"/><rect x="346" y="222" width="88" height="10" fill="#14b8a6"/>
+      <rect x="474" y="180" width="112" height="18" rx="6" fill="#115e59"/><rect x="490" y="196" width="14" height="108" fill="#0f766e"/><rect x="556" y="196" width="14" height="108" fill="#0f766e"/><rect x="486" y="222" width="88" height="10" fill="#14b8a6"/>
+      <rect x="614" y="180" width="112" height="18" rx="6" fill="#115e59"/><rect x="630" y="196" width="14" height="108" fill="#0f766e"/><rect x="696" y="196" width="14" height="108" fill="#0f766e"/><rect x="626" y="222" width="88" height="10" fill="#14b8a6"/>
+    </g>
+    <circle cx="110" cy="156" r="17" fill="#2563eb"/><text x="110" y="162" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">1</text>
+    <circle cx="250" cy="156" r="17" fill="#be123c"/><text x="250" y="162" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">2</text>
+    <circle cx="390" cy="156" r="17" fill="#ea580c"/><text x="390" y="162" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">3</text>
+    <circle cx="530" cy="156" r="17" fill="#0d9488"/><text x="530" y="162" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">4</text>
+    <circle cx="670" cy="156" r="17" fill="#7c3aed"/><text x="670" y="162" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">5</text>
+    <text x="110" y="106" text-anchor="middle" font-size="12" font-weight="800" fill="#1f2937">期待される結果</text><text x="110" y="126" text-anchor="middle" font-size="12" font-weight="800" fill="#1f2937">(目標達成)?</text>
+    <text x="250" y="106" text-anchor="middle" font-size="12" font-weight="800" fill="#1f2937">問題はすべて</text><text x="250" y="126" text-anchor="middle" font-size="12" font-weight="800" fill="#1f2937">解決した?</text>
+    <text x="390" y="106" text-anchor="middle" font-size="12" font-weight="800" fill="#1f2937">当面の目的は達成</text><text x="390" y="126" text-anchor="middle" font-size="12" font-weight="800" fill="#1f2937">/十分に進捗?</text>
+    <text x="530" y="106" text-anchor="middle" font-size="12" font-weight="800" fill="#1f2937">人生のVisionに</text><text x="530" y="126" text-anchor="middle" font-size="12" font-weight="800" fill="#1f2937">近づいている?</text>
+    <text x="670" y="106" text-anchor="middle" font-size="12" font-weight="800" fill="#1f2937">セルフケア能力の</text><text x="670" y="126" text-anchor="middle" font-size="12" font-weight="800" fill="#1f2937">再獲得は十分?</text>
+    <rect x="66" y="330" width="88" height="26" rx="13" fill="#fff" stroke="#f59e0b" stroke-width="1.5"/><text x="110" y="347" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">No→なぜ?</text>
+    <rect x="206" y="330" width="88" height="26" rx="13" fill="#fff" stroke="#f59e0b" stroke-width="1.5"/><text x="250" y="347" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">No→なぜ?</text>
+    <rect x="346" y="330" width="88" height="26" rx="13" fill="#fff" stroke="#f59e0b" stroke-width="1.5"/><text x="390" y="347" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">No→なぜ?</text>
+    <rect x="486" y="330" width="88" height="26" rx="13" fill="#fff" stroke="#f59e0b" stroke-width="1.5"/><text x="530" y="347" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">No→なぜ?</text>
+    <rect x="626" y="330" width="88" height="26" rx="13" fill="#fff" stroke="#f59e0b" stroke-width="1.5"/><text x="670" y="347" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">不十分でも次へ</text>
+    <rect x="120" y="382" width="560" height="48" rx="14" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+    <text x="400" y="412" text-anchor="middle" font-size="13" font-weight="800" fill="#b45309">どの関所で「No」が出ても打ち切らない — 理由を特定して、必ず次の関所へ</text>
+    <rect x="740" y="236" width="124" height="128" rx="14" fill="url(#cg-goal)" filter="url(#cg-sh)"/>
+    <text x="802" y="274" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">目的・目標・</text>
+    <text x="802" y="294" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">計画の関係性</text>
+    <text x="802" y="314" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">を検討する</text>
+    <text x="802" y="342" text-anchor="middle" font-size="10.5" fill="#ddd6fe">= Check完了</text>
+  </svg>
+  <figcaption>図4-1 評価の5つの関所 — 1本の道がすべての関所を貫く。途中下車はない。最後は「関係性の検討」がゴール。</figcaption>
+  </figure>
+
+  <h3>4-2 第1の関所:期待される結果は得られたか(目標達成)?</h3>
+  <p class="mapref">マップ対応:[33][34][35][52][53]</p>
+  <p><strong>得られた場合</strong> — 喜ぶ前に、<strong>なぜ目標が達成できたのか</strong>を問います。<strong>得られなかった場合</strong> — 同じく、<strong>なぜ達成できなかったか</strong>を問います。</p>
+  <div class="grid2">
+    <div class="minicard"><h4 style="color:#15803d">達成した → なぜ?</h4><p>① 患者が自然に良くなった<br>② 治療が良かった<br>③ 看護が良かった<br>④ <strong style="color:#be123c">計画(目標、達成基準)が甘かった</strong><br>⑤ <strong style="color:#0e7490">患者・家族が計画上の役割を十分に果たした</strong></p></div>
+    <div class="minicard"><h4 style="color:#be123c">未達だった → なぜ?</h4><p>① 患者が自然に悪くなった<br>② 治療が悪かった<br>③ 看護が悪かった<br>④ 計画(内容、目標、達成基準)が悪かった<br>⑤ <strong style="color:#b45309">もっと時間が必要だった</strong><br>⑥ <strong style="color:#0e7490">患者・家族が計画上の役割を果たせなかった</strong></p></div>
+  </div>
+  <details class="note"><summary>【補足】達成=看護の成功、とは限らない</summary><div class="body">
+  何もしなくても自然に治ったのかもしれないし、目標設定が低すぎただけかもしれない。達成のときこそ冷静に理由を見極めます。この理由は、後のAct(方針決定)で「計画を早期終了してよいか」の判断材料になります。理由を特定したら、未達でも評価は止まりません。<strong>そのまま次の関所(問題の解決)へ進みます。</strong>
+  </div></details>
+
+  <h3>4-3 第2の関所:問題はすべて解決したか?</h3>
+  <p class="mapref">マップ対応:[36][37][50][51]</p>
+  <p><strong>すべて解決した</strong>なら次の関所へ。<strong>問題が残っている</strong>なら<strong>問題の整理</strong>を行います(優先度の確認も含む)。残った問題はどれか、優先順位は変わったか。整理したら、やはり<strong>次の関所へ進みます</strong>。</p>
+
+  <h3>4-4 第3の関所:当面の目的は達成/十分に進捗したか?</h3>
+  <p class="mapref">マップ対応:[38][39][48][49]</p>
+  <p>注意してください。これは<strong>人生のVisionへの接近とは別の軸</strong>です。近づいていないなら、<strong>なぜか</strong>を問います——① 患者が悪くなった/② 治療が悪かった/③ 看護が悪かった/④ <strong>そもそも当面の目的の設定が悪かった</strong>/⑤ もっと時間が必要だ/⑥ <strong style="color:#0e7490">患者・家族が計画上の役割を果たせなかった</strong>。理由を特定したら、<strong>次の関所(Vision)へ</strong>。</p>
+
+  <h3>4-5 第4の関所:人生のVisionに近づいているか?</h3>
+  <p class="mapref">マップ対応:[40][41][46][47]</p>
+  <p>この問いは、<strong>当面の目的の達成・未達にかかわらず問います</strong>。目的とVisionは別の軸だからです。マップは明言しています——<strong>当面の目的が未達でも、Visionに接近していれば、それは“失敗”ではない。</strong></p>
+
+  <figure class="fig">
+  <svg viewBox="0 0 880 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="当面の目的の達成と人生のVisionへの接近を2軸4象限で見る図">
+    <defs><filter id="mx-sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.12"/></filter></defs>
+    <text x="460" y="34" text-anchor="middle" font-size="14.5" font-weight="800" fill="#334155">目的とVisionは別の軸 — 4象限で見る</text>
+    <rect x="150" y="60" width="310" height="165" fill="#fef9c3" stroke="#94a3b8" stroke-width="1"/>
+    <rect x="460" y="60" width="310" height="165" fill="#dcfce7" stroke="#94a3b8" stroke-width="1"/>
+    <rect x="150" y="225" width="310" height="165" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+    <rect x="460" y="225" width="310" height="165" fill="#fee2e2" stroke="#94a3b8" stroke-width="1"/>
+    <line x1="460" y1="52" x2="460" y2="398" stroke="#475569" stroke-width="2.5"/>
+    <line x1="142" y1="225" x2="778" y2="225" stroke="#475569" stroke-width="2.5"/>
+    <text x="615" y="118" text-anchor="middle" font-size="16" font-weight="900" fill="#15803d">◎ 理想的</text>
+    <text x="615" y="146" text-anchor="middle" font-size="11.5" fill="#166534">目的もVisionも前進している</text>
+    <text x="305" y="106" text-anchor="middle" font-size="16" font-weight="900" fill="#a16207">○ “失敗”ではない!</text>
+    <text x="305" y="132" text-anchor="middle" font-size="11" fill="#854d0e">目的は未達でも、Visionに接近している</text>
+    <rect x="180" y="150" width="250" height="58" rx="10" fill="#fff" stroke="#fde047" stroke-width="1.5" filter="url(#mx-sh)"/>
+    <text x="305" y="173" text-anchor="middle" font-size="10.5" fill="#475569">例:目標歩行距離は未達。でも車椅子操作を</text>
+    <text x="305" y="193" text-anchor="middle" font-size="10.5" fill="#475569">習得し、孫の運動会を見に行けた → 接近</text>
+    <text x="615" y="296" text-anchor="middle" font-size="15" font-weight="900" fill="#b91c1c">⚠ その計画こそ見直し</text>
+    <text x="615" y="324" text-anchor="middle" font-size="11" fill="#7f1d1d">目標は達成したのにVisionから遠ざかる</text>
+    <text x="615" y="344" text-anchor="middle" font-size="11" font-weight="800" fill="#b91c1c">= 目的がVisionとズレている(理由④)</text>
+    <text x="305" y="300" text-anchor="middle" font-size="15" font-weight="900" fill="#475569">立て直し</text>
+    <text x="305" y="328" text-anchor="middle" font-size="11" fill="#64748b">理由を特定して、Actで再設計へ</text>
+    <text x="305" y="424" text-anchor="middle" font-size="13" font-weight="800" fill="#334155">当面の目的:未達 ←</text>
+    <text x="615" y="424" text-anchor="middle" font-size="13" font-weight="800" fill="#334155">→ 当面の目的:達成</text>
+    <text x="112" y="142" text-anchor="middle" font-size="13" font-weight="800" fill="#334155" transform="rotate(-90 112 142)">Visionに接近 ↑</text>
+    <text x="112" y="310" text-anchor="middle" font-size="13" font-weight="800" fill="#334155" transform="rotate(-90 112 310)">↓ 遠ざかる</text>
+  </svg>
+  <figcaption>図4-2 2つの羅針盤を別々に読む — 左上の象限(目的未達でもVision接近)は失敗ではない。右下(目的達成なのにVisionから遠ざかる)こそ要注意。</figcaption>
+  </figure>
+
+  <p>近づいていないなら、<strong>なぜ人生のVisionに近づいていないのか</strong>を問います——① 患者が悪くなった/② 治療が悪かった/③ 看護が悪かった/④ <strong>当面の目的と人生のVisionが乖離している</strong>/⑤ もっと時間が必要だ/⑥ <strong style="color:#0e7490">患者・家族が計画上の役割を果たせなかった</strong>。<strong>理由を特定したら、ここでも評価は打ち切りません——最後の関所(セルフケア能力)へ進みます。</strong></p>
+  <div class="v7"><span class="v7tag">ver.7</span><p style="margin:4px 0">ver.6の原典マップは、ここ(第4関所のNo)から次へ進む矢印が欠けており、「どの関所でも打ち切らない」という大原則と食い違っていました。ver.7で<b>[47]→[42]の矢印を補い</b>、Visionに近づいていない場合も必ずセルフケア評価と関係性の検討まで通り抜けるよう修正しています。</p></div>
+  <details class="note"><summary>【補足】理由④に注目</summary><div class="body">
+  目的を達成してもVisionに近づかないなら、目的そのものが間違った方向を向いています。この発見はAct(次章)で「当面の目的の再設定」につながります。
+  </div></details>
+
+  <h3>4-6 最後の関所:セルフケア能力と、評価の終着点</h3>
+  <p class="mapref">マップ対応:[42][43][45][44]</p>
+  <div class="qbox"><span class="qtag">問い</span><p><strong>人生のVision達成に向けたセルフケア能力の再獲得は十分か?</strong></p></div>
+  <p>前提条件2を思い出してください——人間は自分の欲求を自分で満たす行動ができる存在です。だから看護の評価の最後は、「看護師が何をしてあげたか」ではなく、<strong>患者が自分の力をどれだけ取り戻したか</strong>を問うのです。<strong>十分/不十分</strong>——どちらの場合も、評価の終着点に進みます。不十分という判定は、それ自体が次の周回への重要な情報です。</p>
+  <div class="v7"><span class="v7tag">ver.7</span><p style="margin:4px 0">治療の目標が<b>「維持」「緩和」</b>のときは、この問いを<b>「その人に可能な範囲のセルフケアの保持・支援は十分か」</b>と読み替えます。終末期などで再獲得が望めない局面でも、前提条件2(自分の欲求を自分で満たす)は失われません——支援の形が変わるだけです。</p></div>
+  <div class="bigquote">目的・目標・計画の関係性を、客観的/科学的に検討する。<br>——これがCheckです。</div>
+  <p>個々の答え(達成した/しない)を並べて終わりではありません。目的と目標と計画が互いに整合していたのか、その<strong>関係性</strong>を検討する——ここまでやって、評価は完了します。この検討結果を持って、最終章Actへ進みます。</p>
+</section>
+<!-- ============ 第5章 Act ============ -->
+<section id="ch5">
+  <div class="ch-head c-act"><span class="ch-num">第5章</span><h2>Act — 今後の方針を決める</h2><span class="ch-en">ACT</span></div>
+
+  <h3>5-1 まずVisionの揺らぎを確認する</h3>
+  <p class="mapref">マップ対応:[17][18][19]</p>
+  <p>方針決定の最初の仕事は、計画の手直しではありません。<strong>「人生のVision」に揺らぎはないか</strong>の確認です。病気の経過の中で、患者の思いは変わることがあります。また、<strong>「もっともらしい人生のvision」で進んできた場合(2-4の道)は、その妥当性をここで再検討</strong>します。<strong>修正が必要な場合は、適切なものへ修正します。</strong>Visionが変われば、問題も計画も変わりえます(問題はローリング確定でした)。</p>
+  <div class="v7"><span class="v7tag">ver.7</span><p style="margin:4px 0">Visionの揺らぎ確認とあわせて、<b>契約の継続も確認します</b>——「患者は看護介入の継続を望んでいるか」。同意は一度きりではなく、<b>周回ごとに確かめる</b>もの。Vision確認と同格の、患者の自己決定を尊重する手続きです。</p></div>
+
+  <figure class="fig">
+  <svg viewBox="0 0 880 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Visionの揺らぎ確認から方針確定、そしてPlanへ戻るか看護介入終了かの分岐図">
+    <defs>
+      <linearGradient id="af-green" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22c55e"/><stop offset="1" stop-color="#15803d"/></linearGradient>
+      <linearGradient id="af-blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#1e40af"/></linearGradient>
+      <linearGradient id="af-slate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#64748b"/><stop offset="1" stop-color="#334155"/></linearGradient>
+      <filter id="af-sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.18"/></filter>
+      <marker id="af-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    </defs>
+    <rect x="270" y="28" width="340" height="76" rx="14" fill="#fff" stroke="#16a34a" stroke-width="2.5" filter="url(#af-sh)"/>
+    <text x="440" y="56" text-anchor="middle" font-size="13" font-weight="800" fill="#15803d">① Visionの揺らぎ + 契約の継続を確認</text>
+    <text x="440" y="82" text-anchor="middle" font-size="9.5" fill="#64748b">暫定Visionは妥当性を再検討/患者は介入の継続を望んでいるか</text>
+    <path d="M440,104 L440,132" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#af-ar)"/>
+    <rect x="270" y="136" width="340" height="80" rx="14" fill="#fff" stroke="#16a34a" stroke-width="2.5" filter="url(#af-sh)"/>
+    <text x="440" y="168" text-anchor="middle" font-size="12.5" font-weight="800" fill="#15803d">② 当面の目的・問題・目標・計画を再確認</text>
+    <text x="440" y="196" text-anchor="middle" font-size="10.5" fill="#64748b">Checkで特定した達成/未達の「理由」に整合させて選ぶ</text>
+    <path d="M440,216 L440,244" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#af-ar)"/>
+    <rect x="270" y="248" width="340" height="68" rx="14" fill="url(#af-green)" filter="url(#af-sh)"/>
+    <text x="440" y="278" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">③ 看護方針を確定 = ACT</text>
+    <text x="440" y="302" text-anchor="middle" font-size="10" fill="#dcfce7">問題 × 計画 × 目的・目標 への方針を組み合わせる</text>
+    <path d="M380,316 Q300,360 232,400" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#af-ar)"/>
+    <path d="M500,316 Q580,360 648,400" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#af-ar)"/>
+    <rect x="80" y="404" width="280" height="108" rx="16" fill="url(#af-blue)" filter="url(#af-sh)"/>
+    <text x="220" y="444" text-anchor="middle" font-size="16.5" font-weight="800" fill="#fff">Planへ戻る ↺</text>
+    <text x="220" y="470" text-anchor="middle" font-size="11" fill="#dbeafe">新しい周回の始まり</text>
+    <text x="220" y="492" text-anchor="middle" font-size="10" fill="#bfdbfe">2周目のPlanは1周目より確かになっている</text>
+    <rect x="520" y="404" width="280" height="108" rx="16" fill="url(#af-slate)" filter="url(#af-sh)"/>
+    <text x="660" y="444" text-anchor="middle" font-size="16.5" font-weight="800" fill="#fff">看護介入終了 🏁</text>
+    <text x="660" y="470" text-anchor="middle" font-size="11" fill="#cbd5e1">条件:当面の目的の達成 +</text>
+    <text x="660" y="490" text-anchor="middle" font-size="11" fill="#cbd5e1">問題の全解決/適切な移管</text>
+  </svg>
+  <figcaption>図5-1 Actの流れ — Visionの確認が先、計画の手直しは後。出口は「Planへ戻る」と「看護介入終了」の2つ。</figcaption>
+  </figure>
+
+  <h3>5-2 問題・目標・計画を再確認し、次の方針を決める</h3>
+  <p class="mapref">マップ対応:[20][26][27][28][29][21][22][23][24][145][146][147][30]</p>
+  <p>ここで大切な原則があります。<strong>方針は、Check(評価)で特定した達成/未達の理由に整合させて選ぶ</strong>ことです。マップは具体例を挙げています。</p>
+  <table class="match">
+    <tr><th>Checkで特定した理由</th><th>整合する方針</th></tr>
+    <tr><td>計画が甘かった・自然軽快だった</td><td>早期終了せず、再確認する</td></tr>
+    <tr><td>看護要因(看護が悪かった)</td><td>計画を修正する</td></tr>
+    <tr><td>速度の問題(もっと時間が必要)</td><td>期日を再設定して継続する</td></tr>
+    <tr><td>目的設定の誤り・Visionとの乖離</td><td>当面の目的を再設定する</td></tr>
+    <tr><td>患者・家族が役割を果たせなかった</td><td>実行可能性から計画を見直す</td></tr>
+  </table>
+  <details class="note"><summary>【補足】CheckであれほどしつこくWhyを問うた理由</summary><div class="body">
+  理由がわからないままでは、方針はただの当てずっぽうになります。「目標達成→計画終了」と機械的に決めてはいけません。達成の理由が「計画が甘かった」なら、終了ではなく計画の見直しが正解です。
+  </div></details>
+  <div class="grid2">
+    <div class="minicard"><h4 style="color:#be123c">問題に対する方針(4択)</h4>
+      <div class="pill-list">
+        <span class="pill pill-blue">継続 — 引き続き取り組む</span>
+        <span class="pill pill-green">追加 — 新たに見えてきた問題を加える</span>
+        <span class="pill pill-gray">終了 — 解決した問題を閉じる</span>
+        <span class="pill pill-rose">表現の変更 — 実態に合わせて書き直す</span>
+      </div></div>
+    <div class="minicard"><h4 style="color:#1e40af">計画に対する方針(5択)</h4>
+      <div class="pill-list">
+        <span class="pill pill-blue">継続 — このまま続ける</span>
+        <span class="pill pill-green">追加 — 手立てを増やす</span>
+        <span class="pill pill-rose">中止 — 効果のない・害のある計画をやめる</span>
+        <span class="pill pill-gray">定着 — 有効だった計画を日常ケアにする</span>
+        <span class="pill" style="background:#ecfeff;border-color:#67e8f9;color:#0e7490">修正 — 内容を直して続ける(ver.7)</span>
+      </div></div>
+  </div>
+  <div class="v7"><span class="v7tag">ver.7</span><h4 style="color:#0e7490">目的・目標に対する方針(新設)</h4>
+    <div class="pill-list">
+      <span class="pill" style="background:#ecfeff;border-color:#67e8f9;color:#0e7490">当面の目的の再設定 — 目的の設定ミス・Visionとの乖離が判明したとき</span>
+      <span class="pill" style="background:#ecfeff;border-color:#67e8f9;color:#0e7490">目標・達成基準・期日の再設定 — 計画が甘い/時間不足のとき(期日のない継続はしない)</span>
+    </div>
+    <p style="margin:8px 0 2px">ver.6は「看護要因なら計画を修正」と言いながら方針に<b>「修正」が無く</b>、また<b>当面の目的を再設定する選択肢が無い</b>ため、Checkで特定した理由の一部が行き場を失っていました。ver.7でこれらの<b>受け皿</b>を追加しています。</p>
+  </div>
+  <p>これらを組み合わせて、<strong>看護方針を確定する。これがACTです。</strong>確定した方針を持って、マップの矢印は<strong>Planへ戻ります</strong>。新しい周回の始まりです。</p>
+
+  <h3>5-3 看護介入の終了</h3>
+  <p class="mapref">マップ対応:[25]</p>
+  <p>そして、もうひとつの出口が<strong>看護介入終了</strong>です。第3章で述べたマクロの終了条件——<strong>「当面の目的の達成+問題の全解決/適切な移管」</strong>を満たしたとき、看護介入は終了します。「決して止まるな」は関わっている間の合言葉であって、看護過程には終わりがないという意味ではありません。きちんと終わらせること——適切な終了もまた、看護の仕事です。</p>
+  <div class="v7"><span class="v7tag">ver.7</span><p style="margin:4px 0"><b>「適切な移管」で終えるときは、引き継ぎ先と引き継ぎ内容を明確にし、契約の終了を患者・家族と確認して閉じます。</b>残った課題を曖昧に手放さず、責任の所在をはっきりさせることが、誠実な終了です。</p></div>
+</section>
+
+<!-- ============ 終章 ============ -->
+<section id="final">
+  <div class="ch-head c-gray"><span class="ch-num">終章</span><h2>全体をひとつの物語として</h2><span class="ch-en">STORY</span></div>
+  <p>最後に、ここまでの道のりを一気に通して眺めます。</p>
+
+  <figure class="fig">
+  <svg viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="契約からPlan・Do・Check・Actを経て終了か次の周回へ向かう旅のタイムライン">
+    <defs>
+      <radialGradient id="tl-teal" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#0f766e"/></radialGradient>
+      <radialGradient id="tl-blue" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#93c5fd"/><stop offset="1" stop-color="#1e40af"/></radialGradient>
+      <radialGradient id="tl-orange" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fdba74"/><stop offset="1" stop-color="#c2410c"/></radialGradient>
+      <radialGradient id="tl-purple" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#6d28d9"/></radialGradient>
+      <radialGradient id="tl-green" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#86efac"/><stop offset="1" stop-color="#15803d"/></radialGradient>
+      <filter id="tl-sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.2"/></filter>
+      <marker id="tl-ar-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    </defs>
+    <path d="M60,190 H800" fill="none" stroke="#cbd5e1" stroke-width="8" stroke-linecap="round"/>
+    <polygon points="163,182 177,190 163,198" fill="#94a3b8"/>
+    <polygon points="308,182 322,190 308,198" fill="#94a3b8"/>
+    <polygon points="458,182 472,190 458,198" fill="#94a3b8"/>
+    <polygon points="608,182 622,190 608,198" fill="#94a3b8"/>
+    <polygon points="740,182 754,190 740,198" fill="#94a3b8"/>
+    <path d="M690,152 C690,62 240,62 240,154" fill="none" stroke="#2563eb" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#tl-ar-b)"/>
+    <text x="465" y="52" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e40af">次の周回へ(2周目はより確かに)</text>
+    <circle cx="100" cy="190" r="30" fill="url(#tl-teal)" filter="url(#tl-sh)"/><text x="100" y="196" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">契約</text>
+    <circle cx="240" cy="190" r="30" fill="url(#tl-blue)" filter="url(#tl-sh)"/><text x="240" y="196" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">Plan</text>
+    <circle cx="390" cy="190" r="30" fill="url(#tl-orange)" filter="url(#tl-sh)"/><text x="390" y="196" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">Do</text>
+    <circle cx="540" cy="190" r="30" fill="url(#tl-purple)" filter="url(#tl-sh)"/><text x="540" y="196" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">Check</text>
+    <circle cx="690" cy="190" r="30" fill="url(#tl-green)" filter="url(#tl-sh)"/><text x="690" y="196" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">Act</text>
+    <line x1="800" y1="120" x2="800" y2="186" stroke="#334155" stroke-width="3"/>
+    <polygon points="800,120 856,133 800,146" fill="#334155"/>
+    <text x="798" y="106" text-anchor="middle" font-size="11.5" font-weight="800" fill="#334155">看護介入終了</text>
+    <text x="100" y="244" text-anchor="middle" font-size="10" fill="#64748b">サービスの合意</text>
+    <text x="240" y="244" text-anchor="middle" font-size="10" fill="#64748b">Vision→情報→問題→計画</text>
+    <text x="390" y="244" text-anchor="middle" font-size="10" fill="#64748b">OODA高速ループ</text>
+    <text x="540" y="244" text-anchor="middle" font-size="10" fill="#64748b">5つの関所</text>
+    <text x="690" y="244" text-anchor="middle" font-size="10" fill="#64748b">方針決定</text>
+    <text x="440" y="282" text-anchor="middle" font-size="11.5" fill="#475569">この循環が、看護過程マップ2026の全体です</text>
+  </svg>
+  <figcaption>図6-1 旅の行程表 — 契約から始まり、循環し、きちんと終わる。</figcaption>
+  </figure>
+
+  <p>看護は<strong>契約</strong>から始まりました。看護師はサービスメニュー(基本最低保証サービスと専門的看護サービス)を明確にし、患者の依頼を確認して契約を結び、介入を開始します。<strong>Plan</strong>では、まず患者の生きる意味——<strong>人生のVision</strong>を患者と一緒に確認しました。情報を収集・分類・分析・統合しながら患者の思いの理解を深め、Visionの現実性を確かめ(困難なら願いを尊重したまま到達点を再設定し、自分で示せない患者にはもっともらしいVisionを暫定し)、Visionと当面の目的を阻む要因を<strong>問題</strong>として科学的に確定し、優先順位をつけ、7つの担い手に整理された<strong>計画</strong>と、患者を主語にした段階的な<strong>目標</strong>、そして<strong>期日</strong>を定めました。</p>
+  <p><strong>Do</strong>では、計画を<strong>OODAループ</strong>(観察→方向付け→決定→行動)で回しながら実施しました。合言葉は「決して止まるな」。行動が状況を動かし、動いた状況が新しい観察データになり、ループは回り続けます。期日が来たら<strong>Check</strong>。目標→問題→当面の目的→人生のVision→セルフケア能力と、多段階で評価し、どの段階でNoが出ても理由を特定して最後まで通り抜け、目的・目標・計画の<strong>関係性</strong>を科学的に検討しました。<strong>Act</strong>では、Visionの揺らぎを確認したうえで、Checkの理由に整合させて問題と計画の方針を決定し、Planへ戻る——あるいは、終了条件を満たせば看護介入を終了する。</p>
+
+  <h3>初学者がつまずきやすい7つのポイント</h3>
+  <div class="grid2" style="margin-top:26px">
+    <div class="kcard"><span class="knum">1</span><h4>「人生のVision」と「当面の目的」は別の軸</h4><p>Visionは方角、目的は次の駅。目的未達でもVisionに接近していれば失敗ではない。両方を常に別々に確認する。</p></div>
+    <div class="kcard"><span class="knum">2</span><h4>大きな周回はPDCA、Doの中は高速のOODA</h4><p>二重ループの構造を混同しない。月単位の航路はPDCA、分・時間単位の操縦はOODA。</p></div>
+    <div class="kcard"><span class="knum">3</span><h4>評価はどの分岐でも最後まで通り抜ける</h4><p>「目標未達」で評価を打ち切らない。理由(なぜ)を特定して次の軸へ。</p></div>
+    <div class="kcard"><span class="knum">4</span><h4>問題はローリング確定</h4><p>一度決めたら終わりではなく、Visionや現実が変われば確定し直す。</p></div>
+    <div class="kcard"><span class="knum">5</span><h4>迷ったら安全弁</h4><p>問題が確定できなければ「ABCDEの順で不安定なところ」、それも安定していれば「今、患者が困っていること」をとりあえずの問題として前へ。Visionを示せない患者には「もっともらしいVision」を暫定する。止まらないための仕組みがマップには組み込まれている。</p></div>
+    <div class="kcard"><span class="knum">6</span><h4>「決して止まるな」と「看護介入終了」は矛盾しない</h4><p>前者は関わっている間のエンジンの話、後者はマクロの出口(当面の目的の達成+問題の全解決/適切な移管)の話。</p></div>
+    <div class="kcard"><span class="knum">7</span><h4>期日前でも臨時Checkがある<span class="v7tag" style="margin-left:6px">ver.7</span></h4><p>急変や前提の崩壊(仮説の棄却・Visionの急変・治療方針の大転換)が起きたら、期日を待たずにCheckへ。ABCDEの危機はOODAで即応し、計画・問題の変更はCheck→Actを経る。</p></div>
+  </div>
+</section>
+<!-- ============ 用語集 ============ -->
+<section id="terms">
+  <div class="ch-head c-keiyaku"><span class="ch-num">付録</span><h2>用語集</h2><span class="ch-en">GLOSSARY</span></div>
+  <input type="text" id="term-q" placeholder="用語をしぼり込む(例:Vision、問題、OODA …)" aria-label="用語検索">
+  <div class="grid2" id="term-list">
+    <div class="term-card"><h4>人生のVision</h4><p>患者がどう生きたいか、その人にとっての幸福の形。看護全体の方角を決める羅針盤。患者と一緒に確認する。(前提条件3に対応)</p></div>
+    <div class="term-card"><h4>当面の目的</h4><p>いま目指す具体的な到達点。多くは治療(の完遂)。人生のVisionとは別の軸として扱う。</p></div>
+    <div class="term-card"><h4>もっともらしい人生のvision</h4><p>患者が自分でVisionを決め示すことができない/しないときに、本人の現在の非言語表現>過去の言動>代理人>多職種チーム>文化的・宗教的背景の優先順位で暫定的に決めるVision。常に妥当性を検討し続ける。</p></div>
+    <div class="term-card"><h4>ABCDE</h4><p>生命を脅かす異常の評価順序。Airway(気道)・Breathing(呼吸)・Circulation(循環)・Disability(意識/中枢神経)・Exposure(体温/外表)。「生命は守られているか」の合言葉。【補足由来】</p></div>
+    <div class="term-card"><h4>基本最低保証サービス</h4><p>生命・安全・安楽・人権の保証。マズローの欲求段階の特に下2段(物質的欲求)の保証。すべての患者に無条件で提供される看護の土台。</p></div>
+    <div class="term-card"><h4>専門的看護サービス</h4><p>基本最低保証サービスの上に提供される専門的な看護。</p></div>
+    <div class="term-card"><h4>契約</h4><p>看護師のサービスメニュー提示と患者の依頼が合致して成立する関係。保険診療では治療計画に梱包されていることが多い。</p></div>
+    <div class="term-card"><h4>機動看護過程(OODA LOOP)</h4><p>Doの中で回す高速ループ。Observe(観察:客観的な生のデータ)→Orient(方向付け:主観)→Decide(決定:手段・方法)→Act(行動)。合言葉は「決して止まるな!」。</p></div>
+    <div class="term-card"><h4>仮の問題/真の問題</h4><p>広くたくさん挙げた問題候補が「仮の問題」。支持する根拠があり否定する情報がないものに絞ったのが「真の問題」。根拠不足は未確定として追加観察し保留。</p></div>
+    <div class="term-card"><h4>顕在的問題/潜在的問題</h4><p>今まさに患者が困っていることが顕在的問題。これから困ることがほぼわかっている/かもしれないことが潜在的問題。原則として顕在型>潜在型の優先。</p></div>
+    <div class="term-card"><h4>ローリング確定</h4><p>問題の確定はその時点の作業上の確定であり、Visionや現実が変われば戻って確定し直すという考え方。</p></div>
+    <div class="term-card"><h4>問題確定の3原則</h4><p>原則1(介入可能性):介入できる形で設定する。原則2(評価可能性):達成基準・指標を伴う評価できる形で設定する。原則3(効率性):介入と評価の効率を考えて問題を統廃合/分割する。</p></div>
+    <div class="term-card"><h4>治療の目標の4パターン</h4><p>治癒/寛解/維持/緩和(看取りを含む)という治療経過・目標の典型4類型。当面の目的の中身と看護のかかわり方を左右する。</p></div>
+    <div class="term-card"><h4>期待される結果(段階的な目標)</h4><p>看護介入の結果評価のために設定する、期限つき・患者主語の段階的目標。</p></div>
+    <div class="term-card"><h4>セルフケア能力の再獲得</h4><p>患者が自分の欲求を自分で満たす力を取り戻すこと。看護の評価の最終確認項目。(前提条件2に対応)</p></div>
+    <div class="term-card"><h4>看護介入終了</h4><p>マクロの終了条件「当面の目的の達成+問題の全解決/適切な移管」を満たしたときの、看護過程の正式な出口。移管時は引き継ぎ先・内容を明確にし、契約の終了を確認して閉じる。</p></div>
+    <div class="term-card"><h4>臨時Check<span class="v7tag" style="margin-left:6px">ver.7</span></h4><p>急変・前提の崩壊(仮説の棄却・Visionの急変・治療方針の大転換)が起きたとき、期日を待たずCheckへ進む正式経路。ABCDEの危機はOODAで即応し、計画・問題の変更はCheck→Actを経る。</p></div>
+    <div class="term-card"><h4>目的・目標の階層<span class="v7tag" style="margin-left:6px">ver.7</span></h4><p>人生のVision＞当面の目的＞問題介入の目的＞目標＞期待される結果、という入れ子。上位が変われば下位を見直す。</p></div>
+    <div class="term-card"><h4>契約の継続確認<span class="v7tag" style="margin-left:6px">ver.7</span></h4><p>患者が看護介入の継続を望んでいるかを周回ごとに確かめること。同意は一度きりではない。Actの冒頭でVision確認と同格に行う。</p></div>
+    <div class="term-card"><h4>観察の焦点<span class="v7tag" style="margin-left:6px">ver.7</span></h4><p>Observeの7つの問いの位置づけ。何を見るかの指針であり、良し悪しの判断はOrientで行う。</p></div>
+    <div class="term-card"><h4>セルフケアの読み替え(維持・緩和)<span class="v7tag" style="margin-left:6px">ver.7</span></h4><p>治療の目標が維持・緩和のとき、「再獲得は十分か」を「その人に可能な範囲の保持・支援は十分か」と読み替える評価。</p></div>
+    <div class="term-card"><h4>計画の修正/当面の目的の再設定<span class="v7tag" style="margin-left:6px">ver.7</span></h4><p>Actの方針の受け皿。看護要因・実行可能性の問題なら計画を修正、目的設定の誤り・Visionとの乖離なら当面の目的を再設定する。</p></div>
+  </div>
+</section>
+
+</div><!-- /.wrap -->
+
+<footer>
+  本書は <strong>看護過程マップ2026_ver7最強版.smmx</strong>(看護過程MAP2026 ver.7)を原典として、その全147ノードと関係線23本・スライド順を図解に再構成したものです。<br>
+  【補足】と明示した箇所以外の内容は、すべてマップ原文に基づいています。<br>
+  姉妹編:詳細ガイド(文章版)/現場用要約(携帯版)
+</footer>
+
+<script>
+(function(){
+  var bar=document.getElementById('pbar');
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+    var links=document.querySelectorAll('nav#toc a');
+    var current=-1;
+    for(var i=0;i<links.length;i++){
+      var sec=document.querySelector(links[i].getAttribute('href'));
+      if(sec&&sec.getBoundingClientRect().top<120){current=i;}
+    }
+    for(var j=0;j<links.length;j++){links[j].classList.toggle('on',j===current);}
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+  var q=document.getElementById('term-q');
+  if(q){q.addEventListener('input',function(){
+    var v=q.value.trim().toLowerCase();
+    var cards=document.querySelectorAll('#term-list .term-card');
+    for(var i=0;i<cards.length;i++){
+      cards[i].style.display=(!v||cards[i].textContent.toLowerCase().indexOf(v)>-1)?'':'none';
+    }
+  });}
+  window.addEventListener('beforeprint',function(){
+    var ds=document.querySelectorAll('details');
+    for(var i=0;i<ds.length;i++){ds[i].open=true;}
+  });
+})();
+</script>
+</body>
+</html>
